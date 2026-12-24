@@ -1,0 +1,1836 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.sips",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.sips",
+  "name": "sips (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "get-width",
+   "title": "Bildbreite in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "pixelWidth",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.get-width",
+   "on_existing": "fail"
+  },
+  {
+   "id": "get-height",
+   "title": "Bildhöhe in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "pixelHeight",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.get-height",
+   "on_existing": "fail"
+  },
+  {
+   "id": "get-format",
+   "title": "Bildformat in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "format",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.get-format",
+   "on_existing": "fail"
+  },
+  {
+   "id": "get-all",
+   "title": "Alle Bildeigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "all",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.get-all",
+   "on_existing": "fail"
+  },
+  {
+   "id": "get-one-line",
+   "title": "Bildmaße in einer Zeile ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-1",
+      "-g",
+      "pixelWidth",
+      "-g",
+      "pixelHeight",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.get-one-line",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-jpeg",
+   "title": "Bild als JPEG speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "jpeg",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-jpeg",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-tiff",
+   "title": "Bild als TIFF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "tiff",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-tiff",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-bmp",
+   "title": "Bild als BMP speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "bmp",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-bmp",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-gif",
+   "title": "Bild als GIF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "gif",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-gif",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-psd",
+   "title": "Bild als PSD speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "psd",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-psd",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-jp2",
+   "title": "Bild als JP2 speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "jp2",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-jp2",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-pdf",
+   "title": "Bild als PDF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "pdf",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-pdf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-heic",
+   "title": "Bild als HEIC speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "heic",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-heic",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-png",
+   "title": "Bild als PNG speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "png",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.to-png",
+   "on_existing": "fail"
+  },
+  {
+   "id": "jpeg-quality-low",
+   "title": "JPEG mit niedriger Qualität speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "jpeg",
+      "-s",
+      "formatOptions",
+      "low",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.jpeg-quality-low",
+   "on_existing": "fail"
+  },
+  {
+   "id": "jpeg-quality-percent",
+   "title": "JPEG mit Qualität in Prozent speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "percent": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000,
+     "unit": "%"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "jpeg",
+      "-s",
+      "formatOptions",
+      "{percent}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.jpeg-quality-percent",
+   "on_existing": "fail"
+  },
+  {
+   "id": "tiff-lzw",
+   "title": "TIFF mit LZW speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "tiff",
+      "-s",
+      "formatOptions",
+      "lzw",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.tiff-lzw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "tiff-packbits",
+   "title": "TIFF mit PackBits speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "format",
+      "tiff",
+      "-s",
+      "formatOptions",
+      "packbits",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.tiff-packbits",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-dpi",
+   "title": "Auflösung (dpi) setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "dpi": {
+     "type": "integer",
+     "min": 1,
+     "max": 10000,
+     "unit": "dpi"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "dpiWidth",
+      "{dpi}",
+      "-s",
+      "dpiHeight",
+      "{dpi}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-dpi",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-description",
+   "title": "Beschreibung in Bild eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "description",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-description",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-artist",
+   "title": "Künstler in Bild eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "artist",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-artist",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-copyright",
+   "title": "Copyright in Bild eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "copyright",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-copyright",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-make",
+   "title": "Gerätehersteller in Bild eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "make",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-make",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-model",
+   "title": "Gerätemodell in Bild eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "model",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.set-model",
+   "on_existing": "fail"
+  },
+  {
+   "id": "delete-artist",
+   "title": "Künstlerangabe entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-d",
+      "artist",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.delete-artist",
+   "on_existing": "fail"
+  },
+  {
+   "id": "rotate-90",
+   "title": "Bild um 90 Grad drehen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-r",
+      "90",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.rotate-90",
+   "on_existing": "fail"
+  },
+  {
+   "id": "rotate-180",
+   "title": "Bild um 180 Grad drehen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-r",
+      "180",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.rotate-180",
+   "on_existing": "fail"
+  },
+  {
+   "id": "rotate-270",
+   "title": "Bild um 270 Grad drehen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-r",
+      "270",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.rotate-270",
+   "on_existing": "fail"
+  },
+  {
+   "id": "flip-horizontal",
+   "title": "Bild waagerecht spiegeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-f",
+      "horizontal",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.flip-horizontal",
+   "on_existing": "fail"
+  },
+  {
+   "id": "flip-vertical",
+   "title": "Bild senkrecht spiegeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-f",
+      "vertical",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.flip-vertical",
+   "on_existing": "fail"
+  },
+  {
+   "id": "crop-center",
+   "title": "Bild mittig zuschneiden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-c",
+      "{height}",
+      "{width}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.crop-center",
+   "on_existing": "fail"
+  },
+  {
+   "id": "crop-offset",
+   "title": "Bild ab Position zuschneiden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    },
+    "top": {
+     "type": "integer"
+    },
+    "left": {
+     "type": "integer"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-c",
+      "{height}",
+      "{width}",
+      "--cropOffset",
+      "{top}",
+      "{left}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.crop-offset",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pad",
+   "title": "Bild auf Größe auffüllen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-p",
+      "{height}",
+      "{width}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.pad",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pad-color",
+   "title": "Bild mit Farbe auffüllen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-p",
+      "8",
+      "10",
+      "--padColor",
+      "FF0000",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.pad-color",
+   "on_existing": "fail"
+  },
+  {
+   "id": "resize",
+   "title": "Bild auf Höhe und Breite skalieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-z",
+      "{height}",
+      "{width}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.resize",
+   "on_existing": "fail"
+  },
+  {
+   "id": "resize-width",
+   "title": "Bild auf Breite skalieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "width": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--resampleWidth",
+      "{width}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.resize-width",
+   "on_existing": "fail"
+  },
+  {
+   "id": "resize-height",
+   "title": "Bild auf Höhe skalieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "height": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--resampleHeight",
+      "{height}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.resize-height",
+   "on_existing": "fail"
+  },
+  {
+   "id": "resize-max",
+   "title": "Bild auf maximale Kantenlänge verkleinern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "edge": {
+     "type": "integer",
+     "min": 1,
+     "max": 30000,
+     "unit": "px"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-Z",
+      "{edge}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.resize-max",
+   "on_existing": "fail"
+  },
+  {
+   "id": "embed-profile",
+   "title": "Farbprofil in Bild einbetten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "profile": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-e",
+      "{profile}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.embed-profile",
+   "on_existing": "fail"
+  },
+  {
+   "id": "embed-profile-if-none",
+   "title": "Farbprofil nur einbetten, wenn keines vorhanden ist",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "profile": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-E",
+      "{profile}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.embed-profile-if-none",
+   "on_existing": "fail"
+  },
+  {
+   "id": "match-profile",
+   "title": "Farben an ein Profil anpassen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "profile": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-m",
+      "{profile}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.match-profile",
+   "on_existing": "fail"
+  },
+  {
+   "id": "match-profile-intent",
+   "title": "Farben mit Wiedergabeabsicht an ein Profil anpassen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "profile": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-M",
+      "{profile}",
+      "relative",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.match-profile-intent",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-profile",
+   "title": "Eingebettetes Farbprofil speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-x",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "sips.extract-profile",
+   "on_existing": "fail"
+  },
+  {
+   "id": "delete-color-management",
+   "title": "Farbverwaltungsangaben entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--deleteColorManagementProperties",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.delete-color-management",
+   "on_existing": "fail"
+  },
+  {
+   "id": "optimize-color-for-sharing",
+   "title": "Farben für die Weitergabe optimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--optimizeColorForSharing",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.optimize-color-for-sharing",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-get-description",
+   "title": "Profilbeschreibung in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "description",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.profile-get-description",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-get-all",
+   "title": "Alle Profileigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-g",
+      "all",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sips.profile-get-all",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-extract-tag",
+   "title": "Profilelement in Datei speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-X",
+      "wtpt",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-extract-tag",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-set-description",
+   "title": "Profilbeschreibung ändern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "-s",
+      "description",
+      "{value}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-set-description",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-delete-tag",
+   "title": "Profilelement entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--deleteTag",
+      "cprt",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-delete-tag",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-copy-tag",
+   "title": "Profilelement kopieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--copyTag",
+      "rXYZ",
+      "bkpt",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-copy-tag",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-load-tag",
+   "title": "Profilelement aus Datei setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "element": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--loadTag",
+      "cprt",
+      "{element}",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-load-tag",
+   "on_existing": "fail"
+  },
+  {
+   "id": "profile-repair",
+   "title": "Farbprofil reparieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sips",
+     "args": [
+      "--repair",
+      "{source}",
+      "--out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "sips.profile-repair",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man sips(1)"
+  ]
+ }
+}

@@ -1,0 +1,635 @@
+{
+ "extract-all": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-keep-existing": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-overwrite": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-flat": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/neu/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    },
+    {
+     "file": "A/neu/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-member": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu",
+    "member": "x.txt"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu",
+    "member": "x.txt"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-except": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu",
+    "member": "unten/y.txt"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu",
+    "member": "unten/y.txt"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "freshen-existing": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "update-and-add": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/neu/x.txt": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "extract-text-unix": {
+  "positive": {
+   "files": {
+    "A/q.zip": {
+     "base64": "UEsDBBQAAAAIAIMYImQzhgYmDgAAAAwAAAAFAAAAeC50eHRLzcwr5uWqKk/N5OUCAFBLAQIUAxQAAAAIAIMYImQzhgYmDgAAAAwAAAAFAAAAAAAAAAAAAACkgQAAAAB4LnR4dFBLBQYAAAAAAQABADMAAAAxAAAAAAA="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "eins\nzwei\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.zip": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.zip",
+    "folder": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "list-names": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "x.txt\nunten/y.txt\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "list-details": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": "2 files"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "print-member": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "member": "x.txt"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "member": "x.txt"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "show-comment": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAIAIMYImTgmEG4DwAAAA0AAAAFAAAAeC50eHTzyy9KyclMzihRMDHnAgBQSwMEFAAAAAgAgxgiZG8lMBEHAAAABQAAAAsAAAB1bnRlbi95LnR4dCvJTE3jAgBQSwECFAMUAAAACACDGCJk4JhBuA8AAAANAAAABQAAAAAAAAAAAAAApIEAAAAAeC50eHRQSwECFAMUAAAACACDGCJkbyUwEQcAAAAFAAAACwAAAAAAAAAAAAAApIEyAAAAdW50ZW4veS50eHRQSwUGAAAAAAIAAgBsAAAAYgAAAAwAS29tbWVudGFyIDQ3"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": "Kommentar 47"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "test-archive": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAAAIMYImTgmEG4DQAAAA0AAAAFAAAAeC50eHROb3JkbGljaHQgNDcKUEsBAhQDFAAAAAAAgxgiZOCYQbgNAAAADQAAAAUAAAAAAAAAAAAAAKSBAAAAAHgudHh0UEsFBgAAAAABAAEAMwAAADAAAAAAAA=="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": "No errors detected"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": {
+     "base64": "UEsDBBQAAAAAAIMYImTgmEG4DQAAAA0AAAAFAAAAeC50eHROb3JkbGljaHggNDcKUEsBAhQDFAAAAAAAgxgiZOCYQbgNAAAADQAAAAUAAAAAAAAAAAAAAKSBAAAAAHgudHh0UEsFBgAAAAABAAEAMwAAADAAAAAAAA=="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

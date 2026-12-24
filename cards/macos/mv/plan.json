@@ -1,0 +1,196 @@
+{
+ "rename-file": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/q",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/out": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/q",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "move-overwrite": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/out": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/q",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/out": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "alt\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "move-into-directory": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/ordner/da.txt": "da\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "folder": "A/ordner"
+   },
+   "expect": [
+    {
+     "file": "A/ordner/q",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/q",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/ordner/q": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "folder": "A/ordner"
+   },
+   "expect": [
+    {
+     "file": "A/ordner/q",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/q",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "move-directory": {
+  "positive": {
+   "files": {
+    "A/baum/x.txt": "Nordlicht 47\n",
+    "A/baum/unten/y.txt": "tief\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/baum",
+    "target": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/neu/unten/y.txt",
+     "is": "equals",
+     "text": "tief\n"
+    },
+    {
+     "file": "A/baum/x.txt",
+     "is": "absent"
+    },
+    {
+     "file": "A/baum/unten/y.txt",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/neu"
+   },
+   "expect": [
+    {
+     "file": "A/neu/x.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

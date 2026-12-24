@@ -1,0 +1,162 @@
+{
+ "digest": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "md5",
+     "style": "bsd",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "digest-only": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "md5",
+     "style": "quiet",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "digest-reversed": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "md5",
+     "style": "reverse",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "verify-digest": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "digest": "f7c20f9f0b8fcaf8aa11c75c63ed1089"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": "f7c20f9f0b8fcaf8aa11c75c63ed1089"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "Suedlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "digest": "f7c20f9f0b8fcaf8aa11c75c63ed1089"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

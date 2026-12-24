@@ -1,0 +1,355 @@
+{
+ "size": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_size"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "modification-time": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_mtime"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "birth-time": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_birthtime"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "inode": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_ino"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "permissions": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_perm"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "size-and-times": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_of",
+     "fields": [
+      "st_size",
+      "st_mtime",
+      "st_ctime"
+     ],
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "type": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Regular File\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "shell-format": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "stat_shell",
+     "source": "A/q"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "verbose": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": "Size: 13 "
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

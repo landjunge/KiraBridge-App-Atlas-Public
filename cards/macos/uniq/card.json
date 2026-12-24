@@ -1,0 +1,177 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.uniq",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.uniq",
+  "name": "uniq (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "collapse",
+   "title": "Aufeinanderfolgende Doppelte zusammenfassen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "uniq",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "uniq.collapse",
+   "on_existing": "fail"
+  },
+  {
+   "id": "count",
+   "title": "Wiederholungen zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "uniq",
+     "args": [
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "uniq.count",
+   "on_existing": "fail"
+  },
+  {
+   "id": "repeated",
+   "title": "Nur mehrfach vorkommende Zeilen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "uniq",
+     "args": [
+      "-d",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "uniq.repeated",
+   "on_existing": "fail"
+  },
+  {
+   "id": "single",
+   "title": "Nur einmal vorkommende Zeilen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "uniq",
+     "args": [
+      "-u",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "uniq.single",
+   "on_existing": "fail"
+  },
+  {
+   "id": "ignore-case",
+   "title": "Doppelte ohne Gross-/Kleinschreibung",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "uniq",
+     "args": [
+      "-i",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "uniq.ignore-case",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man uniq(1)"
+  ]
+ }
+}

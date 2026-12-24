@@ -1,0 +1,235 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.afinfo",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.afinfo",
+  "name": "afinfo (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "describe-wav",
+   "title": "WAV-Eigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.describe-wav",
+   "on_existing": "fail"
+  },
+  {
+   "id": "describe-aiff",
+   "title": "AIFF-Eigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.describe-aiff",
+   "on_existing": "fail"
+  },
+  {
+   "id": "brief",
+   "title": "Kurzbeschreibung einer Audiodatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "-b",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.brief",
+   "on_existing": "fail"
+  },
+  {
+   "id": "real-duration",
+   "title": "Dauer aus der tatsächlichen Paketzahl ermitteln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "-r",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.real-duration",
+   "on_existing": "fail"
+  },
+  {
+   "id": "xml",
+   "title": "Audio-Eigenschaften als XML schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "-x",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.xml",
+   "on_existing": "fail"
+  },
+  {
+   "id": "info-dictionary",
+   "title": "Info-Verzeichnis einer Audiodatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "-i",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.info-dictionary",
+   "on_existing": "fail"
+  },
+  {
+   "id": "chunk-hex",
+   "title": "Block einer Audiodatei hexadezimal ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afinfo",
+     "args": [
+      "-c",
+      "hash",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "afinfo.chunk-hex",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man afinfo(1)"
+  ]
+ }
+}

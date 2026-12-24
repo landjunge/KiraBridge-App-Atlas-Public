@@ -1,0 +1,383 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.tiffutil",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.tiffutil",
+  "name": "tiffutil (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "compress-lzw",
+   "title": "TIFF mit LZW komprimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-lzw",
+      "{source}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.compress-lzw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "compress-packbits",
+   "title": "TIFF mit PackBits komprimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-packbits",
+      "{source}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.compress-packbits",
+   "on_existing": "fail"
+  },
+  {
+   "id": "decompress-none",
+   "title": "TIFF unkomprimiert speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-none",
+      "{source}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.decompress-none",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat",
+   "title": "Zwei TIFF-Dateien zu einer mehrseitigen verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-cat",
+      "{source}",
+      "{second}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.cat",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat-no-size-check",
+   "title": "TIFF-Dateien verschiedener Größe verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-catnosizecheck",
+      "{source}",
+      "{second}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.cat-no-size-check",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat-hidpi",
+   "title": "TIFF in 1x und 2x (Name mit @2x) zu HiDPI-Datei verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-cathidpicheck",
+      "{source}",
+      "{second}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.cat-hidpi",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-first",
+   "title": "Erste Seite aus mehrseitigem TIFF entnehmen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-extract",
+      "0",
+      "{source}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.extract-first",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-page",
+   "title": "Seite mit Nummer (ab 0) aus TIFF entnehmen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "page": {
+     "type": "integer",
+     "min": 0,
+     "max": 10000,
+     "unit": "page"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-extract",
+      "{page}",
+      "{source}",
+      "-out",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "tiffutil.extract-page",
+   "on_existing": "fail"
+  },
+  {
+   "id": "dump-tags",
+   "title": "TIFF-Tags in Textdatei auflisten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-dump",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tiffutil.dump-tags",
+   "on_existing": "fail"
+  },
+  {
+   "id": "info",
+   "title": "TIFF-Eigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-info",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tiffutil.info",
+   "on_existing": "fail"
+  },
+  {
+   "id": "verbose-info",
+   "title": "Ausführliche TIFF-Eigenschaften in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tiffutil",
+     "args": [
+      "-verboseinfo",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tiffutil.verbose-info",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man tiffutil(1)"
+  ]
+ }
+}

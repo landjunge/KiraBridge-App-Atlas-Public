@@ -1,0 +1,138 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.paste",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.paste",
+  "name": "paste (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "columns",
+   "title": "Dateien spaltenweise zusammenfuegen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "paste",
+     "args": [
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "paste.columns",
+   "on_existing": "fail"
+  },
+  {
+   "id": "delimiter",
+   "title": "Spalten mit Trennzeichen zusammenfuegen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "delimiter": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "paste",
+     "args": [
+      "-d",
+      "{delimiter}",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "paste.delimiter",
+   "on_existing": "fail"
+  },
+  {
+   "id": "serial",
+   "title": "Alle Zeilen in eine Zeile",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "delimiter": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "paste",
+     "args": [
+      "-s",
+      "-d",
+      "{delimiter}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "paste.serial",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man paste(1)"
+  ]
+ }
+}

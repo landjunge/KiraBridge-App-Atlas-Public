@@ -1,0 +1,308 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.shasum",
+ "version": 3,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.shasum",
+  "name": "shasum (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "sha1",
+   "title": "SHA-1-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "1",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha1",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha224",
+   "title": "SHA-224-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "224",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha224",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha256",
+   "title": "SHA-256-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "256",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha256",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha384",
+   "title": "SHA-384-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "384",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha384",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha512",
+   "title": "SHA-512-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "512",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha512",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha256-binary",
+   "title": "SHA-256 im Binaermodus berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "256",
+      "-b",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha256-binary",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha256-tagged",
+   "title": "SHA-256 im BSD-Format ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "256",
+      "--tag",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha256-tagged",
+   "on_existing": "fail"
+  },
+  {
+   "id": "sha256-universal",
+   "title": "SHA-256 mit vereinheitlichten Zeilenenden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "256",
+      "-U",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.sha256-universal",
+   "on_existing": "fail"
+  },
+  {
+   "id": "verify-checksum-file",
+   "title": "Pruefsummendatei nachpruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "shasum",
+     "args": [
+      "-a",
+      "256",
+      "--strict",
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "shasum.verify-checksum-file",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man shasum(1)"
+  ]
+ }
+}

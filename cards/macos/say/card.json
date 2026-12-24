@@ -1,0 +1,466 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.say",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.say",
+  "name": "say (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "text-file-to-aiff",
+   "title": "Textdatei als Sprache in AIFF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.text-file-to-aiff",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-wav",
+   "title": "Textdatei als Sprache in WAV speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=WAVE",
+      "--data-format=LEI16@22050",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-wav",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-caf-float",
+   "title": "Textdatei als Sprache in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=caff",
+      "--data-format=LEF32@8000",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-caf-float",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-m4a-aac",
+   "title": "Textdatei als Sprache in M4A (AAC) speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=m4af",
+      "--data-format=aac",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-m4a-aac",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-m4a-alac",
+   "title": "Textdatei als Sprache in M4A (verlustfrei) speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=m4af",
+      "--data-format=alac",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-m4a-alac",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-flac",
+   "title": "Textdatei als Sprache in FLAC speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=flac",
+      "--data-format=flac",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-flac",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-aac-stream",
+   "title": "Textdatei als Sprache in AAC-Datei speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=adts",
+      "--data-format=aac",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.to-aac-stream",
+   "on_existing": "fail"
+  },
+  {
+   "id": "two-channels",
+   "title": "Sprache zweikanalig speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--file-format=WAVE",
+      "--data-format=LEI16@22050",
+      "--channels=2",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.two-channels",
+   "on_existing": "fail"
+  },
+  {
+   "id": "bit-rate",
+   "title": "Sprache als AAC mit gewählter Bitrate speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "--data-format=aac",
+      "--bit-rate=64000",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.bit-rate",
+   "on_existing": "fail"
+  },
+  {
+   "id": "slow-rate",
+   "title": "Langsam sprechen (100 Wörter je Minute)",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "-r",
+      "100",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.slow-rate",
+   "on_existing": "fail"
+  },
+  {
+   "id": "fast-rate",
+   "title": "Schnell sprechen (350 Wörter je Minute)",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "-r",
+      "350",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.fast-rate",
+   "on_existing": "fail"
+  },
+  {
+   "id": "default-voice",
+   "title": "Text mit der Systemstimme in Datei sprechen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-o",
+      "{target}",
+      "-f",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "say.default-voice",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-aiff",
+   "title": "Übergebenen Text als Sprache in AIFF speichern",
+   "effect": "write",
+   "params": {
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "text": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "say",
+     "args": [
+      "-v",
+      "Anna",
+      "-o",
+      "{target}",
+      "{text}"
+     ]
+    }
+   ],
+   "capability": "say.text-to-aiff",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man say(1)"
+  ]
+ }
+}

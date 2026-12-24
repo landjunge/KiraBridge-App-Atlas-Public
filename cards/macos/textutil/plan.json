@@ -1,0 +1,15 @@
+{
+  "convert-text-to-html": {
+    "positive": {
+      "files": {"A/quelle.txt": "Nordlicht 47\n", "B/quelle.txt": "Suedlicht 47\n"},
+      "values": {"source": "A/quelle.txt", "target": "A/ziel.html"},
+      "expect": [{"file": "A/ziel.html", "is": "contains", "text": "Nordlicht 47"}]
+    },
+    "negative": {
+      "files": {"B/quelle.txt": "Suedlicht 47\n"},
+      "values": {"source": "A/fehlt.txt", "target": "A/ziel.html"},
+      "refused": true,
+      "expect": [{"file": "A/ziel.html", "is": "absent"}]
+    }
+  }
+}

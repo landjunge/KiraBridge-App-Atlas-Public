@@ -1,0 +1,61 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.cksum",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.cksum",
+  "name": "cksum (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "crc",
+   "title": "CRC-Pruefsumme und Groesse",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cksum",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cksum.crc",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man cksum(1)"
+  ]
+ }
+}

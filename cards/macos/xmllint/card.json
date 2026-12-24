@@ -1,0 +1,157 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.xmllint",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.xmllint",
+  "name": "xmllint (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "format",
+   "title": "XML einruecken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--format",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "xmllint.format",
+   "on_existing": "fail"
+  },
+  {
+   "id": "compact",
+   "title": "Einrueckung aus XML entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--noblanks",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "xmllint.compact",
+   "on_existing": "fail"
+  },
+  {
+   "id": "well-formed",
+   "title": "XML auf Wohlgeformtheit pruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--noout",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "xmllint.well-formed",
+   "on_existing": "fail"
+  },
+  {
+   "id": "xpath",
+   "title": "Wert per XPath lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "expression": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "xmllint",
+     "args": [
+      "--nonet",
+      "--xpath",
+      "{expression}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "xmllint.xpath",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man xmllint(1)"
+  ]
+ }
+}

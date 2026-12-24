@@ -1,0 +1,32 @@
+[build-system]
+requires = ["hatchling==1.27.0"]
+build-backend = "hatchling.build"
+
+[project]
+name = "kirabridge-app-atlas"
+version = "0.1.0"
+description = "Checked, declarative app control cards for KiraBridge"
+license = "LicenseRef-Netzwerkpunkt-Personal-Use-1.0"
+license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+# Apple events. Pinned: receipts are only valid for the adapter code they were made with.
+apple = [
+    "kirabridge-app-adapters @ git+https://github.com/landjunge/KiraBridge-App-Adapters-Public@80c5baa0615ee89783fd4a526f8c29a761e29f73",
+]
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[project.scripts]
+appatlas = "appatlas.__main__:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["appatlas"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 100
+extend-exclude = ["build"]

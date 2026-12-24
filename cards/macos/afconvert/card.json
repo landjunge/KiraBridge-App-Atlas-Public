@@ -1,0 +1,1354 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.afconvert",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.afconvert",
+  "name": "afconvert (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "wav-to-aiff",
+   "title": "WAV in AIFF umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "AIFF",
+      "-d",
+      "BEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.wav-to-aiff",
+   "on_existing": "fail"
+  },
+  {
+   "id": "wav-to-aifc",
+   "title": "WAV in AIFC umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "AIFC",
+      "-d",
+      "BEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.wav-to-aifc",
+   "on_existing": "fail"
+  },
+  {
+   "id": "aiff-to-wav",
+   "title": "AIFF in WAV umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.aiff-to-wav",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-caf",
+   "title": "Audio in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "LEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.to-caf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "to-next",
+   "title": "Audio in AU/SND speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "NeXT",
+      "-d",
+      "BEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.to-next",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pcm-uint8",
+   "title": "WAV mit 8 Bit speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "UI8"
+     ]
+    }
+   ],
+   "capability": "afconvert.pcm-uint8",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pcm-int24",
+   "title": "WAV mit 24 Bit speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI24"
+     ]
+    }
+   ],
+   "capability": "afconvert.pcm-int24",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pcm-int32",
+   "title": "WAV mit 32 Bit speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI32"
+     ]
+    }
+   ],
+   "capability": "afconvert.pcm-int32",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pcm-float32",
+   "title": "WAV mit 32-Bit-Gleitkomma speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEF32"
+     ]
+    }
+   ],
+   "capability": "afconvert.pcm-float32",
+   "on_existing": "fail"
+  },
+  {
+   "id": "pcm-float64",
+   "title": "WAV mit 64-Bit-Gleitkomma speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEF64"
+     ]
+    }
+   ],
+   "capability": "afconvert.pcm-float64",
+   "on_existing": "fail"
+  },
+  {
+   "id": "float-to-int16",
+   "title": "Gleitkomma-WAV in 16 Bit umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.float-to-int16",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-ulaw",
+   "title": "WAV µ-Law kodieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "ulaw"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-ulaw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-alaw",
+   "title": "WAV A-Law kodieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "alaw"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-alaw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "decode-ulaw",
+   "title": "µ-Law-WAV nach 16 Bit dekodieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.decode-ulaw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "decode-alaw",
+   "title": "A-Law-WAV nach 16 Bit dekodieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16"
+     ]
+    }
+   ],
+   "capability": "afconvert.decode-alaw",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-ima4",
+   "title": "Audio als IMA4 in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "ima4"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-ima4",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-aac-m4a",
+   "title": "Audio als AAC in M4A speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-aac-m4a",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-aac-mp4",
+   "title": "Audio als AAC in MP4 speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "mp4f",
+      "-d",
+      "aac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-aac-mp4",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-aac-adts",
+   "title": "Audio als AAC-Datenstrom speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "adts",
+      "-d",
+      "aac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-aac-adts",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-aac-caf",
+   "title": "Audio als AAC in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "aac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-aac-caf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-alac-m4a",
+   "title": "Audio verlustfrei als ALAC in M4A speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "alac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-alac-m4a",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-alac-caf",
+   "title": "Audio verlustfrei als ALAC in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "alac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-alac-caf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-flac",
+   "title": "Audio verlustfrei als FLAC speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "flac",
+      "-d",
+      "flac"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-flac",
+   "on_existing": "fail"
+  },
+  {
+   "id": "encode-opus-caf",
+   "title": "Audio als Opus in CAF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "opus@48000"
+     ]
+    }
+   ],
+   "capability": "afconvert.encode-opus-caf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "resample-16000",
+   "title": "Abtastrate auf 16 kHz ändern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16@16000"
+     ]
+    }
+   ],
+   "capability": "afconvert.resample-16000",
+   "on_existing": "fail"
+  },
+  {
+   "id": "downmix-mono",
+   "title": "Stereo zu Mono mischen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "-c",
+      "1",
+      "--mix"
+     ]
+    }
+   ],
+   "capability": "afconvert.downmix-mono",
+   "on_existing": "fail"
+  },
+  {
+   "id": "first-channel-only",
+   "title": "Nur den ersten Kanal behalten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "-c",
+      "1"
+     ]
+    }
+   ],
+   "capability": "afconvert.first-channel-only",
+   "on_existing": "fail"
+  },
+  {
+   "id": "swap-channels",
+   "title": "Linken und rechten Kanal tauschen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "-m",
+      "1",
+      "0"
+     ]
+    }
+   ],
+   "capability": "afconvert.swap-channels",
+   "on_existing": "fail"
+  },
+  {
+   "id": "channel-layout",
+   "title": "Kanalbelegung in CAF eintragen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "LEI16",
+      "-l",
+      "Stereo"
+     ]
+    }
+   ],
+   "capability": "afconvert.channel-layout",
+   "on_existing": "fail"
+  },
+  {
+   "id": "skip-frames",
+   "title": "Ab einer Sample-Position umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "frames": {
+     "type": "integer",
+     "min": 0,
+     "max": 1000000000,
+     "unit": "frames"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "--offset",
+      "{frames}"
+     ]
+    }
+   ],
+   "capability": "afconvert.skip-frames",
+   "on_existing": "fail"
+  },
+  {
+   "id": "aac-bitrate",
+   "title": "AAC mit gewählter Bitrate speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "bitrate": {
+     "type": "integer",
+     "min": 8000,
+     "max": 512000,
+     "unit": "bit/s"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac",
+      "-b",
+      "{bitrate}"
+     ]
+    }
+   ],
+   "capability": "afconvert.aac-bitrate",
+   "on_existing": "fail"
+  },
+  {
+   "id": "no-filler",
+   "title": "Audio ohne Auffüllblock speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "--no-filler"
+     ]
+    }
+   ],
+   "capability": "afconvert.no-filler",
+   "on_existing": "fail"
+  },
+  {
+   "id": "generate-hash",
+   "title": "Prüfsumme der Audiodaten einbetten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "--generate-hash"
+     ]
+    }
+   ],
+   "capability": "afconvert.generate-hash",
+   "on_existing": "fail"
+  },
+  {
+   "id": "media-kind-podcast",
+   "title": "M4A als Podcast kennzeichnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac",
+      "--soundcheck-generate",
+      "--media-kind",
+      "Podcast"
+     ]
+    }
+   ],
+   "capability": "afconvert.media-kind-podcast",
+   "on_existing": "fail"
+  },
+  {
+   "id": "media-kind-audiobook",
+   "title": "M4A als Hörbuch kennzeichnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac",
+      "--soundcheck-generate",
+      "--media-kind",
+      "Audiobook"
+     ]
+    }
+   ],
+   "capability": "afconvert.media-kind-audiobook",
+   "on_existing": "fail"
+  },
+  {
+   "id": "media-kind-music",
+   "title": "M4A als Musik kennzeichnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac",
+      "--soundcheck-generate",
+      "--media-kind",
+      "Music"
+     ]
+    }
+   ],
+   "capability": "afconvert.media-kind-music",
+   "on_existing": "fail"
+  },
+  {
+   "id": "soundcheck",
+   "title": "Lautheitswert (Sound Check) in M4A schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "m4af",
+      "-d",
+      "aac",
+      "--soundcheck-generate"
+     ]
+    }
+   ],
+   "capability": "afconvert.soundcheck",
+   "on_existing": "fail"
+  },
+  {
+   "id": "tag-source-format",
+   "title": "Ursprungsformat in CAF vermerken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "aac",
+      "-t"
+     ]
+    }
+   ],
+   "capability": "afconvert.tag-source-format",
+   "on_existing": "fail"
+  },
+  {
+   "id": "check-hash",
+   "title": "Audio nur bei passender Prüfsumme umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "WAVE",
+      "-d",
+      "LEI16",
+      "--check-hash"
+     ]
+    }
+   ],
+   "capability": "afconvert.check-hash",
+   "on_existing": "fail"
+  },
+  {
+   "id": "copy-hash",
+   "title": "Eingebettete Prüfsumme übernehmen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "afconvert",
+     "args": [
+      "{source}",
+      "{target}",
+      "-f",
+      "caff",
+      "-d",
+      "LEI16",
+      "--copy-hash"
+     ]
+    }
+   ],
+   "capability": "afconvert.copy-hash",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man afconvert(1)"
+  ]
+ }
+}

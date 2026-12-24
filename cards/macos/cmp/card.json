@@ -1,0 +1,106 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.cmp",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.cmp",
+  "name": "cmp (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "identical",
+   "title": "Zwei Dateien auf Gleichheit pruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cmp",
+     "args": [
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cmp.identical",
+   "on_existing": "fail"
+  },
+  {
+   "id": "identical-prefix",
+   "title": "Anfang zweier Dateien auf Gleichheit pruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "count": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000000
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cmp",
+     "args": [
+      "-n",
+      "{count}",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cmp.identical-prefix",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man cmp(1)"
+  ]
+ }
+}

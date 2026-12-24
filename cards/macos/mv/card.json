@@ -1,0 +1,149 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.mv",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.mv",
+  "name": "mv (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "rename-file",
+   "title": "Datei umbenennen oder verschieben",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mv",
+     "args": [
+      "-n",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "file.move",
+   "on_existing": "fail"
+  },
+  {
+   "id": "move-overwrite",
+   "title": "Datei verschieben und Ziel ersetzen",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mv",
+     "args": [
+      "-f",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "mv.move-overwrite",
+   "on_existing": "replace"
+  },
+  {
+   "id": "move-into-directory",
+   "title": "Datei in einen Ordner verschieben",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mv",
+     "args": [
+      "-n",
+      "{source}",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "mv.move-into-directory",
+   "on_existing": "replace"
+  },
+  {
+   "id": "move-directory",
+   "title": "Ordner verschieben",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "mv",
+     "args": [
+      "-n",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "directory.move",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man mv(1)"
+  ]
+ }
+}

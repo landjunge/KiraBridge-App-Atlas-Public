@@ -1,0 +1,166 @@
+{
+ "both": {
+  "positive": {
+   "files": {
+    "A/q": "apfel\nbirne\nkiwi\n",
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "birne\nkiwi\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "only-first": {
+  "positive": {
+   "files": {
+    "A/q": "apfel\nbirne\nkiwi\n",
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "apfel\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "only-second": {
+  "positive": {
+   "files": {
+    "A/q": "apfel\nbirne\nkiwi\n",
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "mango\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "columns": {
+  "positive": {
+   "files": {
+    "A/q": "apfel\nbirne\nkiwi\n",
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "apfel\n\t\tbirne\n\t\tkiwi\n\tmango\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "birne\nkiwi\nmango\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

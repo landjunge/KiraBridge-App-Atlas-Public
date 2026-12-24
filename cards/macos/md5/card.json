@@ -1,0 +1,152 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.md5",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.md5",
+  "name": "md5 (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "digest",
+   "title": "MD5-Pruefsumme berechnen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "md5",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "md5.digest",
+   "on_existing": "fail"
+  },
+  {
+   "id": "digest-only",
+   "title": "Nur den MD5-Wert ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "md5",
+     "args": [
+      "-q",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "md5.digest-only",
+   "on_existing": "fail"
+  },
+  {
+   "id": "digest-reversed",
+   "title": "MD5 mit Wert vor dem Pfad ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "md5",
+     "args": [
+      "-r",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "md5.digest-reversed",
+   "on_existing": "fail"
+  },
+  {
+   "id": "verify-digest",
+   "title": "Datei gegen MD5-Wert pruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "digest": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "md5",
+     "args": [
+      "-c",
+      "{digest}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "md5.verify-digest",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man md5(1)"
+  ]
+ }
+}

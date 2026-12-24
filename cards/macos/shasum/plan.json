@@ -1,0 +1,362 @@
+{
+ "sha1": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha1",
+     "style": "gnu",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha224": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha224",
+     "style": "gnu",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha256": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha256",
+     "style": "gnu",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha384": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha384",
+     "style": "gnu",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha512": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha512",
+     "style": "gnu",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha256-binary": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha256",
+     "style": "binary",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha256-tagged": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha256",
+     "style": "tag",
+     "source": "A/q",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "sha256-universal": {
+  "positive": {
+   "files": {
+    "A/q": "eins\r\nzwei\r\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "digest_line",
+     "algorithm": "sha256",
+     "style": "universal",
+     "source": "A/q",
+     "text": "eins\nzwei\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "verify-checksum-file": {
+  "positive": {
+   "files": {
+    "A/q": "34bee682cddbd1ee961e879652a530bf80a04ed23568c6c1230965239f705b47  A/t.txt\n",
+    "A/t.txt": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "A/t.txt: OK\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "34bee682cddbd1ee961e879652a530bf80a04ed23568c6c1230965239f705b47  A/t.txt\n",
+    "A/t.txt": "Suedlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

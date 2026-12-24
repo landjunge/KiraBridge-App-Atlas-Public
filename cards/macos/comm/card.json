@@ -1,0 +1,171 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.comm",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.comm",
+  "name": "comm (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "both",
+   "title": "Gemeinsame Zeilen zweier sortierter Dateien",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "comm",
+     "args": [
+      "-1",
+      "-2",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "comm.both",
+   "on_existing": "fail"
+  },
+  {
+   "id": "only-first",
+   "title": "Zeilen nur in der ersten Datei",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "comm",
+     "args": [
+      "-2",
+      "-3",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "comm.only-first",
+   "on_existing": "fail"
+  },
+  {
+   "id": "only-second",
+   "title": "Zeilen nur in der zweiten Datei",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "comm",
+     "args": [
+      "-1",
+      "-3",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "comm.only-second",
+   "on_existing": "fail"
+  },
+  {
+   "id": "columns",
+   "title": "Vergleich in drei Spalten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "comm",
+     "args": [
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "comm.columns",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man comm(1)"
+  ]
+ }
+}

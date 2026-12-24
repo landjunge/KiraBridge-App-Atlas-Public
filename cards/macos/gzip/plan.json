@@ -1,0 +1,444 @@
+{
+ "compress": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-best": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-fast": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "decompress": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCYQbgNAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCY"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-in-place": {
+  "positive": {
+   "files": {
+    "A/q.txt": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt.gz",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/q.txt",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.txt": "Nordlicht 47\n",
+    "A/q.txt.gz": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt.gz",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/q.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-keep": {
+  "positive": {
+   "files": {
+    "A/q.txt": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt.gz",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.txt": "Nordlicht 47\n",
+    "A/q.txt.gz": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt.gz",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/q.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "decompress-in-place": {
+  "positive": {
+   "files": {
+    "A/q.txt.gz": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCYQbgNAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt.gz"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    },
+    {
+     "file": "A/q.txt.gz",
+     "is": "absent"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.txt.gz": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCY"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt.gz"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "decompress-keep": {
+  "positive": {
+   "files": {
+    "A/q.txt.gz": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCYQbgNAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt.gz"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt",
+     "is": "equals",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.txt.gz": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCY"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.txt.gz"
+   },
+   "expect": [
+    {
+     "file": "A/q.txt",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-anonymous": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n",
+     "anonymous": true
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "list-sizes": {
+  "positive": {
+   "files": {
+    "A/q.gz": {
+     "base64": "H4sIAAAAAAACE/PLL0rJyUzOKFEwMecCAOCYQbgNAAAA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.gz",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "contains",
+     "text": " 33 "
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q.gz": "kein Archiv\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q.gz",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compress-with-suffix": {
+  "positive": {
+   "files": {
+    "A/q": "Nordlicht 47\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "suffix": "paket"
+   },
+   "expect": [
+    {
+     "file": "A/q.paket",
+     "is": "gzip_of",
+     "text": "Nordlicht 47\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "suffix": "paket"
+   },
+   "expect": [
+    {
+     "file": "A/fehlt.paket",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

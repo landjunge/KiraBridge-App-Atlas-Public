@@ -1,0 +1,168 @@
+{
+ "matching": {
+  "positive": {
+   "files": {
+    "A/q": "a Apfel\nb Birne\nc Kiwi\n",
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "a Apfel 10\nc Kiwi 30\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "keep-first": {
+  "positive": {
+   "files": {
+    "A/q": "a Apfel\nb Birne\nc Kiwi\n",
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "a Apfel 10\nb Birne\nc Kiwi 30\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "unpaired-first": {
+  "positive": {
+   "files": {
+    "A/q": "a Apfel\nb Birne\nc Kiwi\n",
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "b Birne\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "a 10\nc 30\nd 40\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "delimiter": {
+  "positive": {
+   "files": {
+    "A/q": "a:Apfel\nb:Birne\n",
+    "A/r": "a:10\nb:20\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "other": "A/r",
+    "target": "A/out",
+    "delimiter": ":"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "a:Apfel:10\nb:Birne:20\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/r": "a:10\nb:20\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "other": "A/r",
+    "target": "A/out",
+    "delimiter": ":"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

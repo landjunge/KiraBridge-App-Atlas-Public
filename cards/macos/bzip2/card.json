@@ -1,0 +1,244 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.bzip2",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.bzip2",
+  "name": "bzip2 (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "compress",
+   "title": "Datei mit bzip2 komprimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "bzip2.compress",
+   "on_existing": "fail"
+  },
+  {
+   "id": "compress-best",
+   "title": "Datei mit bzip2 maximal komprimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-9",
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "bzip2.compress-best",
+   "on_existing": "fail"
+  },
+  {
+   "id": "compress-fast",
+   "title": "Datei mit bzip2 schnell komprimieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-1",
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "bzip2.compress-fast",
+   "on_existing": "fail"
+  },
+  {
+   "id": "decompress",
+   "title": "bzip2-Datei in neue Datei entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-d",
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "bzip2.decompress",
+   "on_existing": "fail"
+  },
+  {
+   "id": "compress-in-place",
+   "title": "Datei durch bzip2-Archiv ersetzen",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "bzip2.compress-in-place"
+  },
+  {
+   "id": "compress-keep",
+   "title": "bzip2-Archiv neben der Datei anlegen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-k",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "bzip2.compress-keep"
+  },
+  {
+   "id": "decompress-in-place",
+   "title": "bzip2-Archiv durch Datei ersetzen",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-d",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "bzip2.decompress-in-place"
+  },
+  {
+   "id": "decompress-keep",
+   "title": "bzip2-Archiv entpacken und behalten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "bzip2",
+     "args": [
+      "-d",
+      "-k",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "bzip2.decompress-keep"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man bzip2(1)"
+  ]
+ }
+}

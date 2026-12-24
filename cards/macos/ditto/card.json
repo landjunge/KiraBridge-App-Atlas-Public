@@ -1,0 +1,357 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.ditto",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.ditto",
+  "name": "ditto (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "copy-file",
+   "title": "Datei mit Metadaten kopieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "file.copy",
+   "on_existing": "fail"
+  },
+  {
+   "id": "copy-directory",
+   "title": "Ordnerinhalt in einen Ordner kopieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "directory.copy",
+   "on_existing": "fail"
+  },
+  {
+   "id": "zip-file",
+   "title": "Datei als ZIP verpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "-k",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.zip-file",
+   "on_existing": "fail"
+  },
+  {
+   "id": "zip-directory",
+   "title": "Ordnerinhalt als ZIP verpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "-k",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.zip-directory",
+   "on_existing": "fail"
+  },
+  {
+   "id": "zip-directory-with-parent",
+   "title": "Ordner samt Oberordner als ZIP verpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "-k",
+      "--keepParent",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.zip-directory-with-parent",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cpio-directory",
+   "title": "Ordnerinhalt als CPIO archivieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.cpio-directory",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cpgz-directory",
+   "title": "Ordnerinhalt als gzip-CPIO archivieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "-z",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.cpgz-directory",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cpbz2-directory",
+   "title": "Ordnerinhalt als bzip2-CPIO archivieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "directory"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-c",
+      "-j",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.cpbz2-directory",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-zip",
+   "title": "ZIP-Archiv mit ditto entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-x",
+      "-k",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "archive.extract",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-cpio",
+   "title": "CPIO-Archiv entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-x",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.extract-cpio",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-cpgz",
+   "title": "gzip-CPIO-Archiv entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "ditto",
+     "args": [
+      "-x",
+      "{source}",
+      "{target}"
+     ]
+    }
+   ],
+   "capability": "ditto.extract-cpgz",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man ditto(1)"
+  ]
+ }
+}

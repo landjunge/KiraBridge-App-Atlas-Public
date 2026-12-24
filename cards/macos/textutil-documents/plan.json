@@ -1,0 +1,1503 @@
+{
+ "text-to-rtf": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\rtf1"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Nordlicht \\'fcber K\\'f6ln 47"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-docx": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.docx"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.docx",
+     "is": "document",
+     "kind": "docx",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.docx"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.docx",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-doc": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.doc"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.doc",
+     "is": "document",
+     "kind": "doc",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.doc"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.doc",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-odt": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.odt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.odt",
+     "is": "document",
+     "kind": "odt",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.odt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.odt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-wordml": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.xml"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.xml",
+     "is": "document",
+     "kind": "wordml",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.xml"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.xml",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-webarchive": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.webarchive"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.webarchive",
+     "is": "document",
+     "kind": "webarchive",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.webarchive"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.webarchive",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "rtf-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Nordlicht \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.rtf",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "equals",
+     "text": "Nordlicht über Köln 47\nZweite Zeile 815\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "rtf-to-html": {
+  "positive": {
+   "files": {
+    "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Nordlicht \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.rtf",
+    "target": "A/ziel.html"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "contains",
+     "text": "<p class="
+    },
+    {
+     "file": "A/ziel.html",
+     "is": "contains",
+     "text": "Nordlicht über Köln 47"
+    },
+    {
+     "file": "A/ziel.html",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/ziel.html"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "docx-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.docx": {
+     "base64": "UEsDBBQAAAAAAAAAIVD3VP4jZAEAAGQBAAATAAAAW0NvbnRlbnRfVHlwZXNdLnhtbDw/eG1sIHZlcnNpb249IjEuMCIgZW5jb2Rpbmc9IlVURi04Ij8+PFR5cGVzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L2NvbnRlbnQtdHlwZXMiPjxEZWZhdWx0IEV4dGVuc2lvbj0icmVscyIgQ29udGVudFR5cGU9ImFwcGxpY2F0aW9uL3ZuZC5vcGVueG1sZm9ybWF0cy1wYWNrYWdlLnJlbGF0aW9uc2hpcHMreG1sIi8+PE92ZXJyaWRlIFBhcnROYW1lPSIvd29yZC9kb2N1bWVudC54bWwiIENvbnRlbnRUeXBlPSJhcHBsaWNhdGlvbi92bmQub3BlbnhtbGZvcm1hdHMtb2ZmaWNlZG9jdW1lbnQud29yZHByb2Nlc3NpbmdtbC5kb2N1bWVudC5tYWluK3htbCIvPjwvVHlwZXM+UEsDBBQAAAAAAAAAIVA2V97cGAEAABgBAAALAAAAX3JlbHMvLnJlbHM8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxSZWxhdGlvbnNoaXBzIHhtbG5zPSJodHRwOi8vc2NoZW1hcy5vcGVueG1sZm9ybWF0cy5vcmcvcGFja2FnZS8yMDA2L3JlbGF0aW9uc2hpcHMiPjxSZWxhdGlvbnNoaXAgSWQ9InJJZDEiIFR5cGU9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy9vZmZpY2VEb2N1bWVudC8yMDA2L3JlbGF0aW9uc2hpcHMvb2ZmaWNlRG9jdW1lbnQiIFRhcmdldD0id29yZC9kb2N1bWVudC54bWwiLz48L1JlbGF0aW9uc2hpcHM+UEsDBBQAAAAAAAAAIVArpyP6AQEAAAEBAAARAAAAd29yZC9kb2N1bWVudC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/Pjx3OmRvY3VtZW50IHhtbG5zOnc9Imh0dHA6Ly9zY2hlbWFzLm9wZW54bWxmb3JtYXRzLm9yZy93b3JkcHJvY2Vzc2luZ21sLzIwMDYvbWFpbiI+PHc6Ym9keT48dzpwPjx3OnI+PHc6dD5Ob3JkbGljaHQgw7xiZXIgS8O2bG4gNDc8L3c6dD48L3c6cj48L3c6cD48dzpwPjx3OnI+PHc6dD5ad2VpdGUgWmVpbGUgODE1PC93OnQ+PC93OnI+PC93OnA+PC93OmJvZHk+PC93OmRvY3VtZW50PlBLAQIUAxQAAAAAAAAAIVD3VP4jZAEAAGQBAAATAAAAAAAAAAAAAACAAQAAAABbQ29udGVudF9UeXBlc10ueG1sUEsBAhQDFAAAAAAAAAAhUDZX3twYAQAAGAEAAAsAAAAAAAAAAAAAAIABlQEAAF9yZWxzLy5yZWxzUEsBAhQDFAAAAAAAAAAhUCunI/oBAQAAAQEAABEAAAAAAAAAAAAAAIAB1gIAAHdvcmQvZG9jdW1lbnQueG1sUEsFBgAAAAADAAMAuQAAAAYEAAAAAA=="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.docx",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Nordlicht über Köln 47"
+    },
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.docx",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "odt-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.odt": {
+     "base64": "UEsDBBQAAAAAAAAAIVBexjIMJwAAACcAAAAIAAAAbWltZXR5cGVhcHBsaWNhdGlvbi92bmQub2FzaXMub3BlbmRvY3VtZW50LnRleHRQSwMEFAAAAAAAAAAhUBlQ26pSAQAAUgEAABUAAABNRVRBLUlORi9tYW5pZmVzdC54bWw8P3htbCB2ZXJzaW9uPSIxLjAiIGVuY29kaW5nPSJVVEYtOCI/PjxtYW5pZmVzdDptYW5pZmVzdCB4bWxuczptYW5pZmVzdD0idXJuOm9hc2lzOm5hbWVzOnRjOm9wZW5kb2N1bWVudDp4bWxuczptYW5pZmVzdDoxLjAiPjxtYW5pZmVzdDpmaWxlLWVudHJ5IG1hbmlmZXN0OmZ1bGwtcGF0aD0iLyIgbWFuaWZlc3Q6bWVkaWEtdHlwZT0iYXBwbGljYXRpb24vdm5kLm9hc2lzLm9wZW5kb2N1bWVudC50ZXh0Ii8+PG1hbmlmZXN0OmZpbGUtZW50cnkgbWFuaWZlc3Q6ZnVsbC1wYXRoPSJjb250ZW50LnhtbCIgbWFuaWZlc3Q6bWVkaWEtdHlwZT0idGV4dC94bWwiLz48L21hbmlmZXN0Om1hbmlmZXN0PlBLAwQUAAAAAAAAACFQ3t2E8moBAABqAQAACwAAAGNvbnRlbnQueG1sPD94bWwgdmVyc2lvbj0iMS4wIiBlbmNvZGluZz0iVVRGLTgiPz48b2ZmaWNlOmRvY3VtZW50LWNvbnRlbnQgeG1sbnM6b2ZmaWNlPSJ1cm46b2FzaXM6bmFtZXM6dGM6b3BlbmRvY3VtZW50OnhtbG5zOm9mZmljZToxLjAiIHhtbG5zOnRleHQ9InVybjpvYXNpczpuYW1lczp0YzpvcGVuZG9jdW1lbnQ6eG1sbnM6dGV4dDoxLjAiIG9mZmljZTp2ZXJzaW9uPSIxLjIiPjxvZmZpY2U6Ym9keT48b2ZmaWNlOnRleHQ+PHRleHQ6cD5Ob3JkbGljaHQgw7xiZXIgS8O2bG4gNDc8L3RleHQ6cD48dGV4dDpwPlp3ZWl0ZSBaZWlsZSA4MTU8L3RleHQ6cD48L29mZmljZTp0ZXh0Pjwvb2ZmaWNlOmJvZHk+PC9vZmZpY2U6ZG9jdW1lbnQtY29udGVudD5QSwECFAMUAAAAAAAAACFQXsYyDCcAAAAnAAAACAAAAAAAAAAAAAAAgAEAAAAAbWltZXR5cGVQSwECFAMUAAAAAAAAACFQGVDbqlIBAABSAQAAFQAAAAAAAAAAAAAAgAFNAAAATUVUQS1JTkYvbWFuaWZlc3QueG1sUEsBAhQDFAAAAAAAAAAhUN7dhPJqAQAAagEAAAsAAAAAAAAAAAAAAIAB0gEAAGNvbnRlbnQueG1sUEsFBgAAAAADAAMAsgAAAGUDAAAAAA=="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.odt",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Nordlicht über Köln 47"
+    },
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.odt",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "wordml-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\"?><w:wordDocument xmlns:w=\"http://schemas.microsoft.com/office/word/2003/wordml\"><w:body><w:p><w:r><w:t>Nordlicht über Köln 47</w:t></w:r></w:p><w:p><w:r><w:t>Zweite Zeile 815</w:t></w:r></w:p></w:body></w:wordDocument>",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.xml",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Nordlicht über Köln 47"
+    },
+    {
+     "file": "A/ziel.txt",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.xml",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "html-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.html": "<html><head><meta charset=\"utf-8\"><title>T</title></head><body><p>Nordlicht über Köln 47</p><p><b>Zweite Zeile 815</b></p></body></html>\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.html",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "equals",
+     "text": "Nordlicht über Köln 47\nZweite Zeile 815\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.html",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "html-to-rtf": {
+  "positive": {
+   "files": {
+    "A/quelle.html": "<html><head><meta charset=\"utf-8\"><title>T</title></head><body><p>Nordlicht über Köln 47</p><p><b>Zweite Zeile 815</b></p></body></html>\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\rtf1"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "\\b "
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "webarchive-to-text": {
+  "positive": {
+   "files": {
+    "A/quelle.webarchive": {
+     "base64": "YnBsaXN0MDDRAQJfEA9XZWJNYWluUmVzb3VyY2XVAwQFBgcICQoLDF8QD1dlYlJlc291cmNlRGF0YV8QFFdlYlJlc291cmNlRnJhbWVOYW1lXxATV2ViUmVzb3VyY2VNSU1FVHlwZV8QG1dlYlJlc291cmNlVGV4dEVuY29kaW5nTmFtZV5XZWJSZXNvdXJjZVVSTE8QizxodG1sPjxoZWFkPjxtZXRhIGNoYXJzZXQ9InV0Zi04Ij48dGl0bGU+VDwvdGl0bGU+PC9oZWFkPjxib2R5PjxwPk5vcmRsaWNodCDDvGJlciBLw7ZsbiA0NzwvcD48cD48Yj5ad2VpdGUgWmVpbGUgODE1PC9iPjwvcD48L2JvZHk+PC9odG1sPgpQWXRleHQvaHRtbFVVVEYtOF8QEmZpbGU6Ly8vaW5kZXguaHRtbAAIAAsAHQAoADoAUQBnAIUAlAEiASMBLQEzAAAAAAAAAgEAAAAAAAAADQAAAAAAAAAAAAAAAAAAAUg="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.webarchive",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "equals",
+     "text": "Nordlicht über Köln 47\nZweite Zeile 815\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.webarchive",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-utf16": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "sha256",
+     "sha256": "f91e55946c289ea0bc4c6f0d0feae500690fe81f4383975b33cfde770a93156b"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "utf8-to-latin1": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "sha256",
+     "sha256": "a3b8a09dce28933ac1004bcf139607295fa344140e51e368cd1c94b88d481db1"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "latin1-to-utf8": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": {
+     "base64": "Tm9yZGxpY2h0IPxiZXIgS/ZsbiA0Nwpad2VpdGUgWmVpbGUgODE1Cg=="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "equals",
+     "text": "Nordlicht über Köln 47\nZweite Zeile 815\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "html-source-as-text": {
+  "positive": {
+   "files": {
+    "A/quelle.html": "<b>roh 47</b>\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "<b>roh 47</b>"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "font": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Courier;"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "font-size": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "size": 18
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "\\fs36 "
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "size": 18
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-title": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Hafenplan 47"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\title Hafenplan 47}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Hafenplan 47"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-author": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Nora Beispiel"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\author Nora Beispiel}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Nora Beispiel"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-subject": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Gezeiten 47"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\subject Gezeiten 47}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Gezeiten 47"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-comment": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Nur ein Test 47"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\doccomm Nur ein Test 47}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Nur ein Test 47"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-editor": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Emil Muster"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\operator Emil Muster}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Emil Muster"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-company": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Beispiel GmbH"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\*\\company Beispiel GmbH}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf",
+    "value": "Beispiel GmbH"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-keywords": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\keywords hafen, licht}"
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Zweite Zeile 815"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-creation-time": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\creatim\\yr2001\\mo7\\dy15"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "set-modification-time": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "{\\revtim\\yr2002\\mo7\\dy15"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "strip-metadata": {
+  "positive": {
+   "files": {
+    "A/quelle.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Nordlicht \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.rtf",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "rtf_without",
+     "texts": [
+      "Zweite Zeile 815"
+     ],
+     "without": [
+      "Altautor",
+      "Alttitel"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "cat-to-text": {
+  "positive": {
+   "files": {
+    "A/eins.txt": "Erster Teil 11\n",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.txt": "Zweiter Teil 22\n"
+   },
+   "values": {
+    "source": "A/eins.txt",
+    "target": "A/ziel.txt",
+    "second": "A/zwei.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "equals",
+     "text": "Erster Teil 11\nZweiter Teil 22\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.txt": "Zweiter Teil 22\n"
+   },
+   "values": {
+    "source": "A/fehlt-eins.txt",
+    "target": "A/ziel.txt",
+    "second": "A/zwei.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.txt",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "cat-to-rtf": {
+  "positive": {
+   "files": {
+    "A/eins.txt": "Erster Teil 11\n",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.txt": "Zweiter Teil 22\n"
+   },
+   "values": {
+    "source": "A/eins.txt",
+    "target": "A/ziel.rtf",
+    "second": "A/zwei.txt"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "Erster Teil 11\\\nZweiter Teil 22"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.txt": "Zweiter Teil 22\n"
+   },
+   "values": {
+    "source": "A/fehlt-eins.txt",
+    "target": "A/ziel.rtf",
+    "second": "A/zwei.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "cat-to-docx": {
+  "positive": {
+   "files": {
+    "A/eins.rtf": "{\\rtf1\\ansi\\ansicpg1252 {\\fonttbl\\f0 Times;}{\\info{\\title Alttitel}{\\author Altautor}}\\f0\\fs24 Nordlicht \\'fcber K\\'f6ln 47\\par Zweite Zeile 815\\par}",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.rtf": "{\\rtf1\\ansi Dritte Zeile 99\\par}"
+   },
+   "values": {
+    "source": "A/eins.rtf",
+    "target": "A/ziel.docx",
+    "second": "A/zwei.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.docx",
+     "is": "document",
+     "kind": "docx",
+     "texts": [
+      "Nordlicht über Köln 47",
+      "Zweite Zeile 815",
+      "Dritte Zeile 99"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n",
+    "A/zwei.rtf": "{\\rtf1\\ansi Dritte Zeile 99\\par}"
+   },
+   "values": {
+    "source": "A/fehlt-eins.rtf",
+    "target": "A/ziel.docx",
+    "second": "A/zwei.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.docx",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "info": {
+  "positive": {
+   "files": {
+    "A/quelle.rtf": {
+     "base64": "e1xydGYxXGFuc2lcYW5zaWNwZzEyNTIge1xmb250dGJsXGYwIFRpbWVzO317XGluZm97XHRpdGxlIEFsdHRpdGVsfXtcYXV0aG9yIEFsdGF1dG9yfX1cZjBcZnMyNCBOb3JkbGljaHQgXCdmY2JlciBLXCdmNmxuIDQ3XHBhciBad2VpdGUgWmVpbGUgODE1XHBhcn0="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.rtf",
+    "target": "A/bericht.txt"
+   },
+   "expect": [
+    {
+     "file": "A/bericht.txt",
+     "is": "contains",
+     "text": "Type:  rich text format (RTF)"
+    },
+    {
+     "file": "A/bericht.txt",
+     "is": "contains",
+     "text": "Title:  Alttitel"
+    },
+    {
+     "file": "A/bericht.txt",
+     "is": "contains",
+     "text": "Author:  Altautor"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/bericht.txt"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/bericht.txt",
+     "is": "equals",
+     "text": ""
+    }
+   ]
+  }
+ },
+ "exclude-elements": {
+  "positive": {
+   "files": {
+    "A/quelle.rtf": "{\\rtf1\\ansi \\b fett 47\\b0 \\par}",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.rtf",
+    "target": "A/ziel.html"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "html_without",
+     "texts": [
+      "fett 47"
+     ],
+     "without": [
+      "<span",
+      "<style"
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.rtf",
+    "target": "A/ziel.html"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "prefix-spaces": {
+  "positive": {
+   "files": {
+    "A/quelle.txt": "Nordlicht über Köln 47\nZweite Zeile 815\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.txt",
+    "target": "A/ziel.html"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "contains",
+     "text": "\n       <meta"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.txt",
+    "target": "A/ziel.html"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.html",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-size-multiplier": {
+  "positive": {
+   "files": {
+    "A/quelle.html": "<html><body><p style=\"font-size:12px\">doppelt 47</p></body></html>\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "\\fs48 "
+    },
+    {
+     "file": "A/ziel.rtf",
+     "is": "contains",
+     "text": "doppelt 47"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.html",
+    "target": "A/ziel.rtf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.rtf",
+     "is": "absent"
+    }
+   ]
+  }
+ }
+}

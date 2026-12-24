@@ -1,0 +1,174 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.join",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.join",
+  "name": "join (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "matching",
+   "title": "Zeilen ueber das erste Feld verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "join",
+     "args": [
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "join.matching",
+   "on_existing": "fail"
+  },
+  {
+   "id": "keep-first",
+   "title": "Verbinden und unpaarige der ersten Datei behalten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "join",
+     "args": [
+      "-a",
+      "1",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "join.keep-first",
+   "on_existing": "fail"
+  },
+  {
+   "id": "unpaired-first",
+   "title": "Zeilen der ersten Datei ohne Partner",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "join",
+     "args": [
+      "-v",
+      "1",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "join.unpaired-first",
+   "on_existing": "fail"
+  },
+  {
+   "id": "delimiter",
+   "title": "Verbinden mit Trennzeichen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "other": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "delimiter": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "join",
+     "args": [
+      "-t",
+      "{delimiter}",
+      "{source}",
+      "{other}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "join.delimiter",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man join(1)"
+  ]
+ }
+}

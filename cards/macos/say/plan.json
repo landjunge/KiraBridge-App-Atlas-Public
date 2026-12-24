@@ -1,0 +1,587 @@
+{
+ "text-file-to-aiff": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.aiff"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aiff",
+     "is": "audio",
+     "container": "aifc",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "bits": 16,
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.aiff"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aiff",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-wav": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.wav"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.wav",
+     "is": "audio",
+     "container": "wav",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "bits": 16,
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.wav"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.wav",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-caf-float": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.caf"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.caf",
+     "is": "audio",
+     "container": "caf",
+     "codec": "float",
+     "rate": 8000,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "bits": 32,
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.caf"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.caf",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-m4a-aac": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.m4a"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.m4a",
+     "is": "audio",
+     "container": "m4a",
+     "codec": "aac",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.m4a"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.m4a",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-m4a-alac": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.m4a"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.m4a",
+     "is": "audio",
+     "container": "m4a",
+     "codec": "alac",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.m4a"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.m4a",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-flac": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.flac"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.flac",
+     "is": "audio",
+     "container": "flac",
+     "codec": "flac",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.flac"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.flac",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "to-aac-stream": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.aac"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aac",
+     "is": "audio",
+     "container": "adts",
+     "codec": "aac",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      5.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.aac"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aac",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "two-channels": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.wav"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.wav",
+     "is": "audio",
+     "container": "wav",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 2,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.wav"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.wav",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "bit-rate": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.m4a"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.m4a",
+     "is": "audio",
+     "container": "m4a",
+     "codec": "aac",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "payload": [
+      20000,
+      40000
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.m4a"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.m4a",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "slow-rate": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.aiff"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aiff",
+     "is": "audio",
+     "container": "aifc",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      4.0,
+      8.0
+     ],
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.aiff"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aiff",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "fast-rate": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.aiff"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aiff",
+     "is": "audio",
+     "container": "aifc",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      0.5,
+      1.7
+     ],
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.aiff"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aiff",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "default-voice": {
+  "positive": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/ziel.aiff"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aiff",
+     "is": "audio",
+     "container": "aifc",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.0,
+      6.0
+     ],
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/text.txt": "Das Nordlicht leuchtet heute über dem stillen Hafen.\n"
+   },
+   "values": {
+    "source": "A/text.txt",
+    "target": "A/fehlt/ziel.aiff"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aiff",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "text-to-aiff": {
+  "positive": {
+   "files": {
+    "A/quelle": "x",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "target": "A/ziel.aiff",
+    "text": "Das Nordlicht leuchtet heute über dem stillen Hafen."
+   },
+   "expect": [
+    {
+     "file": "A/ziel.aiff",
+     "is": "audio",
+     "container": "aifc",
+     "codec": "int",
+     "rate": 22050,
+     "channels": 1,
+     "seconds": [
+      1.8,
+      4.5
+     ],
+     "peak": [
+      0.1,
+      1.0
+     ]
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/quelle": "x"
+   },
+   "values": {
+    "target": "A/fehlt/ziel.aiff",
+    "text": "Hallo"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/fehlt/ziel.aiff",
+     "is": "absent"
+    }
+   ]
+  }
+ }
+}

@@ -1,0 +1,156 @@
+{
+ "format": {
+  "positive": {
+   "files": {
+    "A/q": "<?xml version=\"1.0\"?>\n<liste><eintrag nr=\"1\">Nordlicht</eintrag><eintrag nr=\"2\">Suedlicht</eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "<?xml version=\"1.0\"?>\n<liste>\n  <eintrag nr=\"1\">Nordlicht</eintrag>\n  <eintrag nr=\"2\">Suedlicht</eintrag>\n</liste>\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "<liste><eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "compact": {
+  "positive": {
+   "files": {
+    "A/q": "<?xml version=\"1.0\"?>\n<liste>\n  <a>1</a>\n  <b>2</b>\n</liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "<?xml version=\"1.0\"?>\n<liste><a>1</a><b>2</b></liste>\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "<liste><eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "well-formed": {
+  "positive": {
+   "files": {
+    "A/q": "<?xml version=\"1.0\"?>\n<liste><eintrag nr=\"1\">Nordlicht</eintrag><eintrag nr=\"2\">Suedlicht</eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": ""
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "<liste><eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "xpath": {
+  "positive": {
+   "files": {
+    "A/q": "<?xml version=\"1.0\"?>\n<liste><eintrag nr=\"1\">Nordlicht</eintrag><eintrag nr=\"2\">Suedlicht</eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "expression": "string(/liste/eintrag[2])"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "Suedlicht\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "<liste><eintrag></liste>\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out",
+    "expression": "string(/liste/eintrag[2])"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

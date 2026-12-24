@@ -1,0 +1,338 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.grep",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.grep",
+  "name": "grep (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "matches",
+   "title": "Zeilen mit Muster finden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.matches",
+   "on_existing": "fail"
+  },
+  {
+   "id": "ignore-case",
+   "title": "Muster ohne Gross-/Kleinschreibung finden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-i",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.ignore-case",
+   "on_existing": "fail"
+  },
+  {
+   "id": "invert",
+   "title": "Zeilen ohne Muster",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-v",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.invert",
+   "on_existing": "fail"
+  },
+  {
+   "id": "count",
+   "title": "Trefferzeilen zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-c",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.count",
+   "on_existing": "fail"
+  },
+  {
+   "id": "numbered",
+   "title": "Treffer mit Zeilennummer",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-n",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.numbered",
+   "on_existing": "fail"
+  },
+  {
+   "id": "fixed",
+   "title": "Feste Zeichenfolge finden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-F",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.fixed",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extended",
+   "title": "Erweiterten regulaeren Ausdruck finden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-E",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.extended",
+   "on_existing": "fail"
+  },
+  {
+   "id": "whole-word",
+   "title": "Nur ganze Woerter finden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-w",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.whole-word",
+   "on_existing": "fail"
+  },
+  {
+   "id": "only-matching",
+   "title": "Nur die Treffer ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "pattern": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "grep",
+     "args": [
+      "-o",
+      "-e",
+      "{pattern}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "grep.only-matching",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man grep(1)"
+  ]
+ }
+}

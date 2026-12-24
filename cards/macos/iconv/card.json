@@ -1,0 +1,258 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.iconv",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.iconv",
+  "name": "iconv (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "utf8-to-latin1",
+   "title": "UTF-8 nach ISO-8859-1 wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "UTF-8",
+      "-t",
+      "ISO-8859-1",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.utf8-to-latin1",
+   "on_existing": "fail"
+  },
+  {
+   "id": "latin1-to-utf8",
+   "title": "ISO-8859-1 nach UTF-8 wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "ISO-8859-1",
+      "-t",
+      "UTF-8",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.latin1-to-utf8",
+   "on_existing": "fail"
+  },
+  {
+   "id": "utf8-to-utf16le",
+   "title": "UTF-8 nach UTF-16LE wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "UTF-8",
+      "-t",
+      "UTF-16LE",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.utf8-to-utf16le",
+   "on_existing": "fail"
+  },
+  {
+   "id": "utf16le-to-utf8",
+   "title": "UTF-16LE nach UTF-8 wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "UTF-16LE",
+      "-t",
+      "UTF-8",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.utf16le-to-utf8",
+   "on_existing": "fail"
+  },
+  {
+   "id": "utf8-to-macroman",
+   "title": "UTF-8 nach Mac Roman wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "UTF-8",
+      "-t",
+      "MACROMAN",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.utf8-to-macroman",
+   "on_existing": "fail"
+  },
+  {
+   "id": "utf8-to-windows1252",
+   "title": "UTF-8 nach Windows-1252 wandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-f",
+      "UTF-8",
+      "-t",
+      "CP1252",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.utf8-to-windows1252",
+   "on_existing": "fail"
+  },
+  {
+   "id": "drop-invalid",
+   "title": "Nicht darstellbare Zeichen beim Wandeln weglassen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "iconv",
+     "args": [
+      "-c",
+      "-f",
+      "UTF-8",
+      "-t",
+      "ISO-8859-1",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "iconv.drop-invalid",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man iconv(1)"
+  ]
+ }
+}

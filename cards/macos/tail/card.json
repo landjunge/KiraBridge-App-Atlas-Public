@@ -1,0 +1,132 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.tail",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.tail",
+  "name": "tail (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lines",
+   "title": "Letzte Zeilen lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "count": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000000
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tail",
+     "args": [
+      "-n",
+      "{count}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tail.lines",
+   "on_existing": "fail"
+  },
+  {
+   "id": "bytes",
+   "title": "Letzte Bytes lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "count": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000000
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tail",
+     "args": [
+      "-c",
+      "{count}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tail.bytes",
+   "on_existing": "fail"
+  },
+  {
+   "id": "reverse",
+   "title": "Zeilen in umgekehrter Reihenfolge",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "tail",
+     "args": [
+      "-r",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "tail.reverse",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man tail(1)"
+  ]
+ }
+}

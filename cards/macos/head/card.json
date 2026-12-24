@@ -1,0 +1,103 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.head",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.head",
+  "name": "head (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lines",
+   "title": "Erste Zeilen lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "count": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000000
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "head",
+     "args": [
+      "-n",
+      "{count}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "head.lines",
+   "on_existing": "fail"
+  },
+  {
+   "id": "bytes",
+   "title": "Erste Bytes lesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "count": {
+     "type": "integer",
+     "min": 1,
+     "max": 1000000
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "head",
+     "args": [
+      "-c",
+      "{count}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "head.bytes",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man head(1)"
+  ]
+ }
+}

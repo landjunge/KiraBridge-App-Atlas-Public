@@ -1,0 +1,1410 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.textutil.documents",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.textutil",
+  "name": "textutil (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "text-to-rtf",
+   "title": "Textdatei als RTF speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-rtf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-docx",
+   "title": "Textdatei als DOCX speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "docx",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-docx",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-doc",
+   "title": "Textdatei als DOC (Word 97) speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "doc",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-doc",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-odt",
+   "title": "Textdatei als ODT speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "odt",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-odt",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-wordml",
+   "title": "Textdatei als WordML speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "wordml",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-wordml",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-webarchive",
+   "title": "Textdatei als Webarchiv speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "webarchive",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-webarchive",
+   "on_existing": "fail"
+  },
+  {
+   "id": "rtf-to-text",
+   "title": "RTF in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "rtf",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.rtf-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "rtf-to-html",
+   "title": "RTF in HTML umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "html",
+      "-format",
+      "rtf",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.rtf-to-html",
+   "on_existing": "fail"
+  },
+  {
+   "id": "docx-to-text",
+   "title": "DOCX in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "docx",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.docx-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "odt-to-text",
+   "title": "ODT in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "odt",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.odt-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "wordml-to-text",
+   "title": "WordML in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "wordml",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.wordml-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "html-to-text",
+   "title": "HTML in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-convert",
+      "txt",
+      "-format",
+      "html",
+      "-noload",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.html-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "html-to-rtf",
+   "title": "HTML in RTF umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-convert",
+      "rtf",
+      "-format",
+      "html",
+      "-noload",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.html-to-rtf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "webarchive-to-text",
+   "title": "Webarchiv in Textdatei umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-convert",
+      "txt",
+      "-format",
+      "webarchive",
+      "-noload",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.webarchive-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-to-utf16",
+   "title": "Textdatei als UTF-16 speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-encoding",
+      "UTF-16",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-to-utf16",
+   "on_existing": "fail"
+  },
+  {
+   "id": "utf8-to-latin1",
+   "title": "Textdatei als ISO-8859-1 speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-encoding",
+      "ISO-8859-1",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.utf8-to-latin1",
+   "on_existing": "fail"
+  },
+  {
+   "id": "latin1-to-utf8",
+   "title": "ISO-8859-1-Textdatei als UTF-8 speichern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "txt",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "ISO-8859-1",
+      "-encoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.latin1-to-utf8",
+   "on_existing": "fail"
+  },
+  {
+   "id": "html-source-as-text",
+   "title": "Datei trotz HTML-Inhalt als reinen Text einlesen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.html-source-as-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "font",
+   "title": "Schriftart beim Umwandeln nach RTF wählen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-font",
+      "Courier",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.font",
+   "on_existing": "fail"
+  },
+  {
+   "id": "font-size",
+   "title": "Schriftgröße beim Umwandeln nach RTF wählen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "size": {
+     "type": "integer",
+     "min": 1,
+     "max": 400,
+     "unit": "pt"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-fontsize",
+      "{size}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.font-size",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-title",
+   "title": "Titel beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-title",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-title",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-author",
+   "title": "Autor beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-author",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-author",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-subject",
+   "title": "Thema beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-subject",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-subject",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-comment",
+   "title": "Kommentar beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-comment",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-comment",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-editor",
+   "title": "Bearbeiter beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-editor",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-editor",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-company",
+   "title": "Firma beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "value": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-company",
+      "{value}",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-company",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-keywords",
+   "title": "Schlagwörter beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-keywords",
+      "(hafen, licht)",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-keywords",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-creation-time",
+   "title": "Erstellungszeit beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-creationtime",
+      "2001-07-15T12:00:00Z",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-creation-time",
+   "on_existing": "fail"
+  },
+  {
+   "id": "set-modification-time",
+   "title": "Änderungszeit beim Speichern als RTF setzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-modificationtime",
+      "2002-07-15T12:00:00Z",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.set-modification-time",
+   "on_existing": "fail"
+  },
+  {
+   "id": "strip-metadata",
+   "title": "Metadaten beim Umwandeln entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "rtf",
+      "-format",
+      "rtf",
+      "-strip",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.strip-metadata",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat-to-text",
+   "title": "Zwei Textdateien zu einer verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-cat",
+      "txt",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}",
+      "{second}"
+     ]
+    }
+   ],
+   "capability": "textutil.cat-to-text",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat-to-rtf",
+   "title": "Zwei Textdateien zu einer RTF verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-cat",
+      "rtf",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-output",
+      "{target}",
+      "{source}",
+      "{second}"
+     ]
+    }
+   ],
+   "capability": "textutil.cat-to-rtf",
+   "on_existing": "fail"
+  },
+  {
+   "id": "cat-to-docx",
+   "title": "Zwei RTF-Dateien zu einer DOCX verbinden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "second": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-cat",
+      "docx",
+      "-format",
+      "rtf",
+      "-output",
+      "{target}",
+      "{source}",
+      "{second}"
+     ]
+    }
+   ],
+   "capability": "textutil.cat-to-docx",
+   "on_existing": "fail"
+  },
+  {
+   "id": "info",
+   "title": "Dokumentangaben in Textdatei schreiben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-info",
+      "-noload",
+      "-stdout",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "textutil.info",
+   "on_existing": "fail"
+  },
+  {
+   "id": "exclude-elements",
+   "title": "HTML ohne ausgewählte Elemente erzeugen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "html",
+      "-format",
+      "rtf",
+      "-excludedelements",
+      "(span, style)",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.exclude-elements",
+   "on_existing": "fail"
+  },
+  {
+   "id": "prefix-spaces",
+   "title": "Einrückung der erzeugten HTML-Datei wählen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-noload",
+      "-convert",
+      "html",
+      "-format",
+      "txt",
+      "-inputencoding",
+      "UTF-8",
+      "-prefixspaces",
+      "7",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.prefix-spaces",
+   "on_existing": "fail"
+  },
+  {
+   "id": "text-size-multiplier",
+   "title": "Schriftgrößen aus HTML vergrößern",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "textutil",
+     "args": [
+      "-convert",
+      "rtf",
+      "-format",
+      "html",
+      "-noload",
+      "-textsizemultiplier",
+      "2",
+      "-output",
+      "{target}",
+      "{source}"
+     ]
+    }
+   ],
+   "capability": "textutil.text-size-multiplier",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man textutil(1)"
+  ]
+ }
+}

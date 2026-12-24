@@ -1,0 +1,213 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.sort",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.sort",
+  "name": "sort (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lines",
+   "title": "Zeilen sortieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.lines",
+   "on_existing": "fail"
+  },
+  {
+   "id": "reverse",
+   "title": "Zeilen absteigend sortieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "-r",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.reverse",
+   "on_existing": "fail"
+  },
+  {
+   "id": "unique",
+   "title": "Sortieren und Doppelte entfernen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "-u",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.unique",
+   "on_existing": "fail"
+  },
+  {
+   "id": "numeric",
+   "title": "Zeilen nach Zahlenwert sortieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "-n",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.numeric",
+   "on_existing": "fail"
+  },
+  {
+   "id": "ignore-case",
+   "title": "Ohne Gross-/Kleinschreibung sortieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "-f",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.ignore-case",
+   "on_existing": "fail"
+  },
+  {
+   "id": "by-field",
+   "title": "Nach einem Feld numerisch sortieren",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "delimiter": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "sort",
+     "args": [
+      "-t",
+      "{delimiter}",
+      "-k",
+      "2,2",
+      "-n",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "sort.by-field",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man sort(1)"
+  ]
+ }
+}

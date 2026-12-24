@@ -1,0 +1,372 @@
+{
+ "by-lines": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-",
+    "count": 2
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "eins\nzwei\n"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "equals",
+     "text": "drei\nvier\n"
+    },
+    {
+     "file": "A/teil-ac",
+     "is": "equals",
+     "text": "fuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-",
+    "count": 2
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ac",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "by-bytes": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-",
+    "count": 10
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "eins\nzwei\n"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "equals",
+     "text": "drei\nvier\n"
+    },
+    {
+     "file": "A/teil-ac",
+     "is": "equals",
+     "text": "fuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-",
+    "count": 10
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ac",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "into-chunks": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-",
+    "count": 2
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "eins\nzwei\ndre"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "equals",
+     "text": "i\nvier\nfuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-",
+    "count": 2
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "at-pattern": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-",
+    "pattern": "^drei"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "eins\nzwei\n"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "equals",
+     "text": "drei\nvier\nfuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-",
+    "pattern": "^drei"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "numbered": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-00",
+     "is": "equals",
+     "text": "eins\nzwei\ndrei\n"
+    },
+    {
+     "file": "A/teil-01",
+     "is": "equals",
+     "text": "vier\nfuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-00",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-01",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "long-suffix": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aaa",
+     "is": "equals",
+     "text": "eins\nzwei\ndrei\n"
+    },
+    {
+     "file": "A/teil-aab",
+     "is": "equals",
+     "text": "vier\nfuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aaa",
+     "is": "absent"
+    },
+    {
+     "file": "A/teil-aab",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ },
+ "keep-existing": {
+  "positive": {
+   "files": {
+    "A/q": "eins\nzwei\ndrei\nvier\nfuenf\n",
+    "A/teil-aa": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "equals",
+     "text": "eins\nzwei\ndrei\n"
+    },
+    {
+     "file": "A/teil-ac",
+     "is": "equals",
+     "text": "vier\nfuenf\n"
+    }
+   ],
+   "derived": "append"
+  },
+  "negative": {
+   "files": {
+    "A/teil-aa": "alt\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "prefix": "A/teil-"
+   },
+   "expect": [
+    {
+     "file": "A/teil-aa",
+     "is": "equals",
+     "text": "alt\n"
+    },
+    {
+     "file": "A/teil-ab",
+     "is": "absent"
+    }
+   ],
+   "refused": true,
+   "derived": "append"
+  }
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.photos.photokit",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.Photos",
+  "name": "Fotos (PhotoKit)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "10.0",
+    "build": "770.0.172"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "status",
+   "title": "Fotos-Berechtigung und Mediathek abfragen",
+   "effect": "read",
+   "capability": "photos.status",
+   "params": {},
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "status",
+     "params": {}
+    }
+   ]
+  },
+  {
+   "id": "album-assets",
+   "title": "Fotos eines Albums auflisten",
+   "effect": "read",
+   "capability": "album.list",
+   "params": {
+    "album": {
+     "type": "app_object"
+    },
+    "limit": {
+     "type": "integer",
+     "min": 1,
+     "max": 500
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "album_assets",
+     "params": {
+      "album": "{album}",
+      "limit": "{limit}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "asset",
+   "title": "Ein Foto lesen",
+   "effect": "read",
+   "capability": "photo.read",
+   "params": {
+    "id": {
+     "type": "app_object"
+    },
+    "hashes": {
+     "type": "choice",
+     "choices": [
+      "true",
+      "false"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "asset",
+     "params": {
+      "id": "{id}",
+      "hashes": "{hashes}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "export",
+   "title": "Ein Foto exportieren",
+   "effect": "write",
+   "capability": "photo.export",
+   "params": {
+    "id": {
+     "type": "app_object"
+    },
+    "path": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "version": {
+     "type": "choice",
+     "choices": [
+      "original",
+      "current"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "export",
+     "params": {
+      "id": "{id}",
+      "path": "{path}",
+      "version": "{version}"
+     }
+    }
+   ],
+   "on_existing": "fail"
+  },
+  {
+   "id": "album-create",
+   "title": "Album anlegen",
+   "effect": "write",
+   "capability": "album.create",
+   "params": {
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "album_create",
+     "params": {
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "album-add",
+   "title": "Foto in ein Album legen",
+   "effect": "write",
+   "capability": "album.add",
+   "params": {
+    "album": {
+     "type": "app_object"
+    },
+    "ids": {
+     "type": "app_object"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "album_add",
+     "params": {
+      "album": "{album}",
+      "ids": "{ids}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "import",
+   "title": "Bild importieren",
+   "effect": "write",
+   "capability": "photo.import",
+   "params": {
+    "files": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "album": {
+     "type": "app_object"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "import",
+     "params": {
+      "files": "{files}",
+      "album": "{album}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set-favorite",
+   "title": "Favorit setzen",
+   "effect": "write",
+   "capability": "photo.favorite",
+   "params": {
+    "id": {
+     "type": "app_object"
+    },
+    "favorite": {
+     "type": "choice",
+     "choices": [
+      "true",
+      "false"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "set_favorite",
+     "params": {
+      "id": "{id}",
+      "favorite": "{favorite}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "edit",
+   "title": "Bildinhalt ersetzen",
+   "effect": "write",
+   "capability": "photo.edit",
+   "params": {
+    "id": {
+     "type": "app_object"
+    },
+    "image": {
+     "type": "input_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "edit",
+     "params": {
+      "id": "{id}",
+      "image": "{image}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "revert",
+   "title": "Bearbeitung zurücksetzen",
+   "effect": "destructive",
+   "capability": "photo.revert",
+   "params": {
+    "id": {
+     "type": "app_object"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "revert",
+     "params": {
+      "id": "{id}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete-assets",
+   "title": "Fotos löschen (Systemdialog)",
+   "effect": "destructive",
+   "capability": "photo.delete",
+   "params": {
+    "ids": {
+     "type": "app_object"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "delete_assets",
+     "params": {
+      "ids": "{ids}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete-album",
+   "title": "Album löschen (Systemdialog)",
+   "effect": "destructive",
+   "capability": "album.delete",
+   "params": {
+    "album": {
+     "type": "app_object"
+    }
+   },
+   "routes": [
+    {
+     "id": "photokit",
+     "kind": "adapter",
+     "adapter": "macos.photos",
+     "operation": "delete_album",
+     "params": {
+      "album": "{album}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "kirabridge-app-adapters 0.5.0 docs/PHOTOS.md"
+  ]
+ }
+}

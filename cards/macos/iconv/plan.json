@@ -1,0 +1,288 @@
+{
+ "utf8-to-latin1": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "R3LDvMOfZSA0Nwo="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "latin-1"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "Preis \u20ac\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "latin1-to-utf8": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "R3L832UgNDcK"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "utf-8"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "utf8-to-utf16le": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "R3LDvMOfZSA0Nwo="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "utf-16-le"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": {
+     "base64": "Yf/+Cg=="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "utf16le-to-utf8": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "RwByAPwA3wBlACAANAA3AAoA"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "utf-8"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": {
+     "base64": "YQBi"
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "utf8-to-macroman": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "R3LDvMOfZSA0Nwo="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "mac-roman"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "\u6f22\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "utf8-to-windows1252": {
+  "positive": {
+   "files": {
+    "A/q": {
+     "base64": "R3LDvMOfZSA0Nwo="
+    },
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "bytes",
+     "text": "Gr\u00fc\u00dfe 47\n",
+     "encoding": "cp1252"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/q": "\u6f22\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ },
+ "drop-invalid": {
+  "positive": {
+   "files": {
+    "A/q": "a\u20acb\n",
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/q",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "equals",
+     "text": "ab\n"
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/da.txt": "da\n",
+    "B/q.txt": "Suedlicht 47\n"
+   },
+   "values": {
+    "source": "A/fehlt",
+    "target": "A/out"
+   },
+   "expect": [
+    {
+     "file": "A/out",
+     "is": "absent"
+    }
+   ],
+   "refused": true
+  }
+ }
+}

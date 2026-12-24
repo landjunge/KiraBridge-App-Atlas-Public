@@ -1,0 +1,177 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.wc",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.wc",
+  "name": "wc (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "lines",
+   "title": "Zeilen zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "wc",
+     "args": [
+      "-l",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "wc.lines",
+   "on_existing": "fail"
+  },
+  {
+   "id": "words",
+   "title": "Woerter zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "wc",
+     "args": [
+      "-w",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "wc.words",
+   "on_existing": "fail"
+  },
+  {
+   "id": "bytes",
+   "title": "Bytes zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "wc",
+     "args": [
+      "-c",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "wc.bytes",
+   "on_existing": "fail"
+  },
+  {
+   "id": "longest-line",
+   "title": "Laenge der laengsten Zeile",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "wc",
+     "args": [
+      "-L",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "wc.longest-line",
+   "on_existing": "fail"
+  },
+  {
+   "id": "summary",
+   "title": "Zeilen, Woerter und Bytes zaehlen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "wc",
+     "args": [
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "wc.summary",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man wc(1)"
+  ]
+ }
+}

@@ -1,0 +1,135 @@
+{
+ "iconset-to-icns": {
+  "positive": {
+   "files": {
+    "A/in.iconset/icon_16x16.png": {
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAABAAAAAQCAIAAACQkWg2AAAAFklEQVR42mP4xcBAEmIY1TCqYfhqAADjgfoBvnTvBwAAAABJRU5ErkJggg=="
+    },
+    "A/in.iconset/icon_16x16@2x.png": {
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAIAAAD8GO2jAAAAJ0lEQVR42u3NsQkAAAjAsP5/spNXOAiB7KnplkAgEAgEAoFAIPgSLO9h6C5UZ4bnAAAAAElFTkSuQmCC"
+    },
+    "A/in.iconset/icon_128x128.png": {
+     "base64": "iVBORw0KGgoAAAANSUhEUgAAAIAAAACACAIAAABMXPacAAAAxUlEQVR42u3RMQ0AAAjAsPmXzIUMOJpMwVqNTrMAAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAAsAAAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAACAEAAAAgAAAEAIAAABACAAAAQAAAC8KAFy96Do9bfd7UAAAAASUVORK5CYII="
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/in.iconset",
+    "target": "A/ziel.icns"
+   },
+   "expect": [
+    {
+     "file": "A/ziel.icns",
+     "is": "icns",
+     "types": {
+      "ic04": 0,
+      "ic11": 32,
+      "ic07": 128
+     }
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt.iconset",
+    "target": "A/ziel.icns"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/ziel.icns",
+     "is": "absent"
+    }
+   ]
+  }
+ },
+ "icns-to-iconset": {
+  "positive": {
+   "files": {
+    "A/quelle.icns": {
+     "base64": "aWNucwAAAZJpYzA0AAAAHEFSR0L///v///r7+v8A+wD/APsAaWMxMQAAAGiJUE5HDQoaCgAAAA1JSERSAAAAIAAAACAIAgAAAPwY7aMAAAAnSURBVHja7c2xCQAACMCw/n+yk1c4CIHsqemWQCAQCAQCgUAg+BIs72HoLlRnhucAAAAASUVORK5CYIJpYzA3AAABBolQTkcNChoKAAAADUlIRFIAAACAAAAAgAgCAAAATFz2nAAAAMVJREFUeNrt0TENAAAIwLD5l8yFDDiaTMFajU6zAAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAACAAAAQAgAAAEAIAAABAAAAIAQAAAALAAAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAgBAAAAIAAABACAAAAQAgAAAEAAAAvCgBcveg6PW33e1AAAAAElFTkSuQmCC"
+    },
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/quelle.icns",
+    "target": "A/aus.iconset"
+   },
+   "expect": [
+    {
+     "file": "A/aus.iconset/icon_16x16.png",
+     "is": "image",
+     "format": "png",
+     "width": 16,
+     "height": 16,
+     "pixels": {
+      "3,3": [
+       250,
+       0,
+       0
+      ]
+     },
+     "tol": 2
+    },
+    {
+     "file": "A/aus.iconset/icon_16x16@2x.png",
+     "is": "image",
+     "format": "png",
+     "width": 32,
+     "height": 32,
+     "pixels": {
+      "3,3": [
+       0,
+       250,
+       0
+      ]
+     },
+     "tol": 2
+    },
+    {
+     "file": "A/aus.iconset/icon_128x128.png",
+     "is": "image",
+     "format": "png",
+     "width": 128,
+     "height": 128,
+     "pixels": {
+      "3,3": [
+       0,
+       0,
+       250
+      ]
+     },
+     "tol": 2
+    }
+   ]
+  },
+  "negative": {
+   "files": {
+    "A/anderes.txt": "bleibt\n",
+    "B/kontrolle.txt": "bleibt\n"
+   },
+   "values": {
+    "source": "A/fehlt-quelle.icns",
+    "target": "A/aus.iconset"
+   },
+   "refused": true,
+   "expect": [
+    {
+     "file": "A/aus.iconset/icon_16x16.png",
+     "is": "absent"
+    },
+    {
+     "file": "A/aus.iconset/icon_16x16@2x.png",
+     "is": "absent"
+    },
+    {
+     "file": "A/aus.iconset/icon_128x128.png",
+     "is": "absent"
+    }
+   ]
+  }
+ }
+}

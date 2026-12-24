@@ -1,0 +1,137 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.cut",
+ "version": 1,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.cut",
+  "name": "cut (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "fields",
+   "title": "Felder ausschneiden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "delimiter": {
+     "type": "text"
+    },
+    "fields": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cut",
+     "args": [
+      "-d",
+      "{delimiter}",
+      "-f",
+      "{fields}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cut.fields",
+   "on_existing": "fail"
+  },
+  {
+   "id": "characters",
+   "title": "Zeichenpositionen ausschneiden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "positions": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cut",
+     "args": [
+      "-c",
+      "{positions}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cut.characters",
+   "on_existing": "fail"
+  },
+  {
+   "id": "bytes",
+   "title": "Bytepositionen ausschneiden",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "positions": {
+     "type": "text"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "cut",
+     "args": [
+      "-b",
+      "{positions}",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "cut.bytes",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man cut(1)"
+  ]
+ }
+}

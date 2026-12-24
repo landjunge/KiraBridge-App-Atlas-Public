@@ -1,0 +1,471 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.unzip",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.unzip",
+  "name": "unzip (Systemwerkzeug)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "15.7.4",
+    "build": "24G517"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "extract-all",
+   "title": "ZIP-Archiv vollstaendig entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "archive.extract",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-keep-existing",
+   "title": "ZIP entpacken ohne Vorhandenes zu ersetzen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-n",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-keep-existing",
+   "on_existing": "replace"
+  },
+  {
+   "id": "extract-overwrite",
+   "title": "ZIP entpacken und Vorhandenes ersetzen",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-o",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-overwrite",
+   "on_existing": "replace"
+  },
+  {
+   "id": "extract-flat",
+   "title": "ZIP ohne Unterordner entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-j",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-flat",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-member",
+   "title": "Einzelne Datei aus ZIP entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    },
+    "member": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "{source}",
+      "{member}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-member",
+   "on_existing": "fail"
+  },
+  {
+   "id": "extract-except",
+   "title": "ZIP ohne eine Datei entpacken",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    },
+    "member": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "{source}",
+      "-x",
+      "{member}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-except",
+   "on_existing": "fail"
+  },
+  {
+   "id": "freshen-existing",
+   "title": "Nur vorhandene Dateien aus ZIP aktualisieren",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-o",
+      "-f",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.freshen-existing",
+   "on_existing": "replace"
+  },
+  {
+   "id": "update-and-add",
+   "title": "Dateien aus ZIP aktualisieren und ergaenzen",
+   "effect": "destructive",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-o",
+      "-u",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.update-and-add",
+   "on_existing": "replace"
+  },
+  {
+   "id": "extract-text-unix",
+   "title": "ZIP entpacken und Zeilenenden umwandeln",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "folder": {
+     "type": "output_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-q",
+      "-aa",
+      "{source}",
+      "-d",
+      "{folder}"
+     ]
+    }
+   ],
+   "capability": "unzip.extract-text-unix",
+   "on_existing": "fail"
+  },
+  {
+   "id": "list-names",
+   "title": "Namen im ZIP auflisten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-Z1",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "unzip.list-names",
+   "on_existing": "fail"
+  },
+  {
+   "id": "list-details",
+   "title": "ZIP-Inhalt mit Groessen auflisten",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-l",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "unzip.list-details",
+   "on_existing": "fail"
+  },
+  {
+   "id": "print-member",
+   "title": "Datei aus ZIP ausgeben",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    },
+    "member": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-p",
+      "{source}",
+      "{member}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "unzip.print-member",
+   "on_existing": "fail"
+  },
+  {
+   "id": "show-comment",
+   "title": "ZIP-Kommentar anzeigen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-z",
+      "-q",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "unzip.show-comment",
+   "on_existing": "fail"
+  },
+  {
+   "id": "test-archive",
+   "title": "ZIP-Archiv auf Fehler pruefen",
+   "effect": "write",
+   "params": {
+    "source": {
+     "type": "input_file",
+     "kind": "file"
+    },
+    "target": {
+     "type": "output_file",
+     "kind": "file"
+    }
+   },
+   "routes": [
+    {
+     "id": "cli",
+     "kind": "cli",
+     "tool": "unzip",
+     "args": [
+      "-t",
+      "-q",
+      "{source}"
+     ],
+     "stdout": "{target}"
+    }
+   ],
+   "capability": "unzip.test-archive",
+   "on_existing": "fail"
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "man unzip(1)"
+  ]
+ }
+}

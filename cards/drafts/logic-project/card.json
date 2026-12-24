@@ -1,0 +1,195 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.logic10.project",
+ "version": 2,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.logic10",
+  "name": "Logic Pro (Projektdateien)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.2",
+    "build": "6644"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "actions": [
+  {
+   "id": "tempo",
+   "title": "Tempo eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.tempo",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "tempo",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "key",
+   "title": "Tonart eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.key",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "key",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "time-signature",
+   "title": "Taktart eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.time-signature",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "time_signature",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "track-count",
+   "title": "Spurzahl eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.track-count",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "track_count",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "sample-rate",
+   "title": "Abtastrate eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.sample-rate",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "sample_rate",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "missing-files",
+   "title": "Fehlende Dateien eines Logic-Projekts finden",
+   "effect": "read",
+   "capability": "project.missing-files",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "missing_files",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "track-list",
+   "title": "Spurliste eines Logic-Projekts lesen",
+   "effect": "read",
+   "capability": "project.track-list",
+   "params": {
+    "project": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "files",
+     "kind": "adapter",
+     "adapter": "macos.logic",
+     "operation": "track_list",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  }
+ ],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Alternatives/000/MetaData.plist, beobachtet an 43 Werksprojekten von Logic Pro 12.2",
+   "Alternatives/000/ProjectData, Spurliste gegen NumberOfTracks an 43 Werksprojekten geprüft"
+  ]
+ }
+}
