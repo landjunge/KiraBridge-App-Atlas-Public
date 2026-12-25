@@ -217,5 +217,48 @@
   "5": [
    "convert-in-place"
   ]
+ },
+ "macos.com.apple.logic10.live": {
+  "5": [
+   "set_parameter",
+   "set_strip",
+   "set_bypass",
+   "insert_effect",
+   "remove_effect",
+   "add_track",
+   "rename_track",
+   "create_automation",
+   "set_automation_value",
+   "move_automation_point",
+   "clear_automation",
+   "delete_track",
+   "open_window",
+   "save_project",
+   "save_project_as",
+   "close_project",
+   "open_project",
+   "add_send",
+   "set_send_level",
+   "set_send_mode",
+   "set_send_bypass",
+   "remove_send",
+   "set_output",
+   "set_input",
+   "insert_effect_at",
+   "replace_effect",
+   "open_effect_window",
+   "load_preset",
+   "move_effect",
+   "split_region",
+   "move_region",
+   "delete_region",
+   "create_marker",
+   "delete_marker",
+   "set_playhead",
+   "set_cycle",
+   "set_playback",
+   "answer_dialog",
+   "export_midi"
+  ]
  }
 }

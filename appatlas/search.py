@@ -142,6 +142,108 @@ ADAPTER = {  # operation: (German title, English title, German keywords, English
                       ["samples", "completeness"]),
     "track_list": ("Spurliste eines Logic-Projekts lesen", "Read the track list of a Logic project",
                    ["Spurnummer", "Spurname", "Kanäle"], ["track number", "track name"]),
+    "tracks": ("Spuren des offenen Logic-Projekts auflisten", "List tracks of the open Logic project",
+        ["Spurliste"], ["track list"]),
+    "mixer": ("Mixer des offenen Logic-Projekts lesen", "Read the mixer of the open Logic project",
+        ["Kanalzug", "Pegel", "Effekte"], ["channel strip", "levels", "effects"]),
+    "transport": ("Transport und Tempo in Logic lesen", "Read transport and tempo in Logic",
+        ["Takt", "Wiedergabe"], ["bar", "playback"]),
+    "parameters": ("Parameter eines Plug-ins lesen", "Read the parameters of a plug-in",
+        ["Regler", "Instrument", "Synthesizer"], ["controls", "instrument", "synth"]),
+    "set_parameter": ("Plug-in-Parameter setzen", "Set a plug-in parameter",
+        ["Regler", "Sound"], ["control", "sound"]),
+    "set_strip": ("Pegel, Pan, Mute oder Solo setzen", "Set level, pan, mute or solo",
+        ["Lautstärke", "Panorama", "stumm"], ["volume", "panorama", "silence"]),
+    "set_bypass": ("Effekt umgehen oder einschalten", "Bypass or enable an effect",
+        ["Bypass"], ["insert"]),
+    "insert_effect": ("Effekt in den nächsten freien Slot einfügen", "Insert an effect into the next free slot",
+        ["Plug-in hinzufügen"], ["add plug-in"]),
+    "remove_effect": ("Effekt aus einem Slot entfernen", "Remove an effect from a slot",
+        ["löschen"], ["delete"]),
+    "add_track": ("Instrumentenspur in Logic anlegen", "Add an instrument track in Logic",
+        ["neue Spur"], ["new track"]),
+    "rename_track": ("Spur in Logic umbenennen", "Rename a track in Logic",
+        ["Name"], ["name"]),
+    "create_automation": ("Automationspunkte für eine Spur anlegen", "Create automation points for a track",
+        ["Automation"], ["automation"]),
+    "automation_points": ("Automationspunkte einer Spur lesen", "Read the automation points of a track",
+        ["Automationsliste"], ["automation list"]),
+    "set_automation_value": ("Wert eines Automationspunkts setzen", "Set the value of an automation point",
+        ["Kurve"], ["curve"]),
+    "move_automation_point": ("Automationspunkt verschieben", "Move an automation point",
+        ["Position"], ["position"]),
+    "clear_automation": ("Automationsdaten einer Spur löschen", "Delete the automation of a track",
+        ["entfernen"], ["remove"]),
+    "delete_track": ("Spur in Logic löschen", "Delete a track in Logic",
+        ["entfernen"], ["remove"]),
+    "open_window": ("Instrumentenfenster in der Regleransicht öffnen", "Open an instrument window in controls view",
+        ["Plug-in-Fenster"], ["plug-in window"]),
+    "save_project": ("Offenes Logic-Projekt sichern", "Save the open Logic project",
+        ["speichern"], ["store"]),
+    "save_project_as": ("Logic-Projekt unter neuem Namen sichern", "Save the Logic project under a new name",
+        ["Kopie", "speichern"], ["copy"]),
+    "close_project": ("Offenes Logic-Projekt schließen", "Close the open Logic project",
+        ["zumachen"], ["shut"]),
+    "open_project": ("Logic-Projekt in Logic öffnen", "Open a project in Logic",
+        ["laden"], ["load"]),
+    "add_send": ("Send auf einen Bus anlegen", "Add a send to a bus",
+        ["Hall", "Aux"], ["reverb", "aux"]),
+    "set_send_level": ("Send-Pegel setzen", "Set the send level",
+        ["Anteil"], ["amount"]),
+    "set_send_mode": ("Send-Abgriff setzen", "Set the send tap point",
+        ["Pre Fader", "Post Fader"], ["pre fader", "post fader"]),
+    "set_send_bypass": ("Send umgehen oder aktivieren", "Bypass or enable a send",
+        ["Bypass"], ["disable"]),
+    "remove_send": ("Send entfernen", "Remove a send",
+        ["löschen"], ["delete"]),
+    "set_output": ("Ausgang eines Kanalzugs setzen", "Set the output of a channel strip",
+        ["Routing", "Bus"], ["routing", "bus"]),
+    "set_input": ("Eingang eines Aux-Kanals setzen", "Set the input of an aux channel",
+        ["Routing", "Bus"], ["routing", "bus"]),
+    "insert_effect_at": ("Effekt an einer Position einfügen", "Insert an effect at a position",
+        ["Reihenfolge"], ["order"]),
+    "replace_effect": ("Effekt in einem Slot ersetzen", "Replace the effect in a slot",
+        ["austauschen"], ["swap"]),
+    "open_effect_window": ("Effektfenster in der Regleransicht öffnen", "Open an effect window in controls view",
+        ["Plug-in-Fenster"], ["plug-in window"]),
+    "presets": ("Presets des offenen Plug-ins auflisten", "List presets of the open plug-in",
+        ["Klänge"], ["sounds"]),
+    "load_preset": ("Preset im offenen Plug-in laden", "Load a preset in the open plug-in",
+        ["Klang", "wechseln"], ["sound", "change"]),
+    "move_effect": ("Effekt auf eine andere Position verschieben", "Move an effect to another position",
+        ["Reihenfolge", "Automation"], ["order", "automation"]),
+    "regions": ("Regionen des offenen Projekts auflisten", "List regions of the open project",
+        ["Arrangement"], ["arrangement"]),
+    "split_region": ("Region an einem Takt teilen", "Split a region at a bar",
+        ["schneiden"], ["cut"]),
+    "move_region": ("Region an einen Takt verschieben", "Move a region to a bar",
+        ["Arrangement"], ["arrangement"]),
+    "delete_region": ("Region in Logic löschen", "Delete a region in Logic",
+        ["entfernen"], ["remove"]),
+    "markers": ("Marker des Projekts auflisten", "List the project markers",
+        ["Abschnitte"], ["sections"]),
+    "create_marker": ("Marker an einem Takt anlegen", "Create a marker at a bar",
+        ["Abschnitt"], ["section"]),
+    "delete_marker": ("Marker an einem Takt löschen", "Delete the marker at a bar",
+        ["entfernen"], ["remove"]),
+    "set_playhead": ("Abspielposition in Logic setzen", "Set the playhead in Logic",
+        ["springen", "Takt"], ["jump", "bar"]),
+    "set_cycle": ("Cycle in Logic ein- oder ausschalten", "Turn the Logic cycle on or off",
+        ["Schleife"], ["loop"]),
+    "set_playback": ("Wiedergabe in Logic starten oder stoppen", "Start or stop playback in Logic",
+        ["abspielen", "anhalten"], ["play", "stop"]),
+    "dialogs": ("Offene Dialoge von Logic lesen", "Read the open dialogs of Logic",
+        ["Meldung"], ["message"]),
+    "answer_dialog": ("Taste in einem Logic-Dialog drücken", "Press a button in a Logic dialog",
+        ["bestätigen", "abbrechen"], ["confirm", "cancel"]),
+    "export_midi": ("MIDI-Spuren als MIDI-Datei sichern", "Export the MIDI tracks as a MIDI file",
+        ["Export", "SMF"], ["export", "SMF"]),
+    "export_track": ("Spur als Audiodatei exportieren", "Export a track as an audio file",
+        ["WAV"], ["WAV"]),
+    "bounce_project": ("Projekt als Audiodatei bouncen", "Bounce the project to an audio file",
+        ["Mixdown"], ["mixdown"]),
+    "bounce_track": ("Spur in Audio umwandeln (Bounce in Place)", "Bounce a track in place",
+        ["Audio"], ["audio"]),
 }
 BACKEND = {  # adapter: (how, German and English; app words; permissions)
     "macos.photos": ({"de": "über PhotoKit", "en": "using PhotoKit"},
@@ -149,6 +251,27 @@ BACKEND = {  # adapter: (how, German and English; app words; permissions)
     "macos.logic": ({"de": "aus den Projektdateien, ohne Logic zu öffnen",
                      "en": "from the project files, without opening Logic"},
                     {"de": "Logic Pro", "en": "Logic Pro"}, []),
+    "macos.logic.live": ({"de": "im offenen Projekt, über die Bedienungshilfen",
+                          "en": "in the open project, through Accessibility"},
+                         {"de": "Logic Pro", "en": "Logic Pro"}, ["accessibility"]),
+}
+# Names that mean something else in the open project than in the tools and file routes.
+LIVE_LABELS = {
+    "window": ("Fenstertitel", "window title"), "plugin": ("Plug-in", "plug-in"),
+    "parameter": ("Parameterkennung", "parameter id"), "raw": ("Rohwert", "raw value"),
+    "strip": ("Kanalzug-Nummer", "channel strip number"),
+    "name": ("Name des Ziels", "target name"), "control": ("Regler", "control"),
+    "value": ("Wert", "value"), "slot": ("Slot", "slot"), "bypassed": ("umgangen", "bypassed"),
+    "path": ("Pfad oder Menüweg", "path or menu path"), "track": ("Spurnummer", "track number"),
+    "new_name": ("neuer Name", "new name"), "position": ("Position", "position"),
+    "to": ("neue Position", "new position"), "bus": ("Bus", "bus"),
+    "level_db": ("Pegel in dB", "level in dB"), "mode": ("Abgriff", "tap point"),
+    "output": ("Ausgang", "output"), "source": ("Eingang", "input"),
+    "region": ("Regionsname", "region name"), "start": ("Startposition", "start position"),
+    "bar": ("Takt", "bar"), "beat": ("Zählzeit", "beat"), "on": ("eingeschaltet", "on"),
+    "playing": ("Wiedergabe läuft", "playing"), "title": ("Dialogtitel", "dialog title"),
+    "button": ("Taste", "button"), "file_name": ("Dateiname", "file name"),
+    "preset": ("Preset", "preset"), "project": ("Logic-Projekt", "Logic project"),
 }
 LABELS = {  # parameter name: (German, English); property names fall back to PROPERTIES
     "address": ("E-Mail-Adresse", "email address"),
@@ -270,7 +393,7 @@ def texts(card, action, route):
 
     def listed(language, output):
         index = 0 if language == "de" else 1
-        return ", ".join(label(name)[index] for name, spec in params.items()
+        return ", ".join(label(name, route)[index] for name, spec in params.items()
                          if (spec["type"] == "output_file") is output)
 
     given = {lang: (listed(lang, False), listed(lang, True)) for lang in ("de", "en")}
@@ -315,7 +438,9 @@ def texts(card, action, route):
     return title, description, keys
 
 
-def label(name):
+def label(name, route=None):
+    if route and route.get("adapter") == "macos.logic.live" and name in LIVE_LABELS:
+        return LIVE_LABELS[name]
     if name in LABELS:
         return LABELS[name]
     return PROPERTIES[name.replace("_", " ")]
@@ -358,7 +483,7 @@ def actions(item, plans):
         params = []
         for name, spec in action["params"].items():
             imported = name == "object" and route.get("command") == "import"
-            shown = label("files" if imported else name)
+            shown = label("files" if imported else name, route)
             entry = {"name": name, "label": dict(zip(("de", "en"), shown))}
             if spec["type"] == "app_object":
                 entry["target"] = target(card["app"]["id"], route, name)

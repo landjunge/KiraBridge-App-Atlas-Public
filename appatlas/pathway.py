@@ -48,7 +48,9 @@ def find_app(cards, query):
 
     def names(card):
         name = card["app"]["name"]
-        return {norm(card["app"]["id"]), norm(name), norm(search.GERMAN_APPS.get(name, name))}
+        short = name.split(" (")[0]  # "Logic Pro (offenes Projekt)" is also "Logic Pro"
+        return {norm(n) for n in (card["app"]["id"], name, short,
+                                  search.GERMAN_APPS.get(short, short))}
 
     found = [item for item in cards if wanted in names(item["card"])]
     ids = sorted({item["card"]["app"]["id"] for item in found})

@@ -45,4 +45,8 @@ python3 -m unittest discover -s tests
 python3 -m appatlas path com.apple.base64 encode-to-file --param source=/Pfad/a.txt --param target=/Pfad/a.b64
 ```
 
+## Logic Pro: offenes Projekt
+
+`appatlas/logic_*.py` steuert das in Logic Pro offene Projekt über die macOS-Bedienungshilfen; die Karte `macos.com.apple.logic10.live` liegt in `dist/macos/`. Geprüft sind 48 von 51 Aktionen mit Logic Pro 12.2 (6644), Intel, deutsche Oberfläche; `export_track`, `bounce_project` und `bounce_track` sind nicht belegt und nicht im Paket. Ausgeführt wird die Karte von KiraBridge, `appatlas path` führt Adapter-Routen nicht aus. Jede Änderung an einem der Module macht die Belege ungültig.
+
 `publish` und `update` verwalten signierte Kataloge (`--help`). Format und Importvertrag: [docs/IMPORT-INTERFACE.md](docs/IMPORT-INTERFACE.md).

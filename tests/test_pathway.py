@@ -32,6 +32,11 @@ class StepTests(unittest.TestCase):
             pathway.find_app(ITEMS, "Gibt es nicht")
         self.assertEqual(stop.exception.step, 1)
 
+    def test_a_name_with_an_addition_is_also_found_without_it(self):
+        for query in ("Logic Pro", "Logic Pro (offenes Projekt)", "com.apple.logic10"):
+            self.assertEqual(pathway.find_app(ITEMS, query)[0]["card"]["app"]["id"],
+                             "com.apple.logic10")
+
     def test_unclear_intent_lists_the_candidates(self):
         with self.assertRaises(pathway.Stop) as stop:
             pathway.find_action(pathway.find_app(ITEMS, "Notizen"), "lesen")

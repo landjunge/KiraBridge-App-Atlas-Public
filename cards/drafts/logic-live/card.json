@@ -1,0 +1,1751 @@
+{
+ "format": "kb-appcard/2",
+ "id": "macos.com.apple.logic10.live",
+ "version": 8,
+ "platform": "macos",
+ "app": {
+  "id": "com.apple.logic10",
+  "name": "Logic Pro (offenes Projekt)"
+ },
+ "compat": {
+  "builds": [
+   {
+    "version": "12.2",
+    "build": "6644"
+   }
+  ],
+  "archs": [
+   "x86_64"
+  ],
+  "locales": [
+   "de"
+  ]
+ },
+ "layers": [],
+ "origin": {
+  "author": "KiraBridge App Atlas",
+  "sources": [
+   "Accessibility-Baum von Logic Pro 12.2, deutsche Oberfläche; docs/LOGIC-STEUERUNG-STAND.md"
+  ]
+ },
+ "actions": [
+  {
+   "id": "tracks",
+   "title": "Sichtbare Spuren mit Nummer und Name lesen",
+   "effect": "read",
+   "capability": "tracks.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "tracks",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "mixer",
+   "title": "Kanalzüge, Instrumente und Effekt-Slots lesen",
+   "effect": "read",
+   "capability": "mixer.read",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "mixer",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "transport",
+   "title": "Transport, Takt, Tempo und Dialoge lesen",
+   "effect": "read",
+   "capability": "transport.read",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "transport",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "parameters",
+   "title": "Parameter eines offenen Plug-in-Fensters lesen",
+   "effect": "read",
+   "capability": "plugin.parameters",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "parameters",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_parameter",
+   "title": "Plug-in-Parameter auf einen Rohwert setzen",
+   "effect": "write",
+   "capability": "plugin.parameter.set",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "text"
+    },
+    "raw": {
+     "type": "integer",
+     "min": -1000000,
+     "max": 1000000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_parameter",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}",
+      "parameter": "{parameter}",
+      "raw": "{raw}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_strip",
+   "title": "Pegel, Pan, Mute oder Solo eines Kanalzugs setzen",
+   "effect": "write",
+   "capability": "mixer.strip.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "control": {
+     "type": "choice",
+     "choices": [
+      "volume",
+      "pan",
+      "mute",
+      "solo"
+     ]
+    },
+    "value": {
+     "type": "integer",
+     "min": 0,
+     "max": 233
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_strip",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "control": "{control}",
+      "value": "{value}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_bypass",
+   "title": "Effekt-Slot umgehen oder einschalten",
+   "effect": "write",
+   "capability": "mixer.insert.bypass",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bypassed": {
+     "type": "boolean"
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_bypass",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bypassed": "{bypassed}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert_effect",
+   "title": "Effekt in den nächsten freien Slot eines Kanalzugs einfügen",
+   "effect": "write",
+   "capability": "mixer.insert.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "insert_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove_effect",
+   "title": "Effekt aus einem Slot entfernen",
+   "effect": "destructive",
+   "capability": "mixer.insert.remove",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "remove_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "add_track",
+   "title": "Neue Instrumentenspur anlegen",
+   "effect": "write",
+   "capability": "track.add",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "add_track",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "rename_track",
+   "title": "Spur umbenennen",
+   "effect": "write",
+   "capability": "track.rename",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "rename_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "new_name": "{new_name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "create_automation",
+   "title": "Automationspunkte für Lautstärke, Panorama und Sends anlegen",
+   "effect": "write",
+   "capability": "automation.points.create",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "create_automation",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "automation_points",
+   "title": "Automationspunkte einer Spur lesen",
+   "effect": "read",
+   "capability": "automation.points.list",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "automation_points",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_automation_value",
+   "title": "Wert eines Automationspunkts setzen",
+   "effect": "write",
+   "capability": "automation.point.value",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    },
+    "position": {
+     "type": "text"
+    },
+    "value": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_automation_value",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "parameter": "{parameter}",
+      "position": "{position}",
+      "value": "{value}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_automation_point",
+   "title": "Automationspunkt verschieben",
+   "effect": "write",
+   "capability": "automation.point.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "parameter": {
+     "type": "integer",
+     "min": 0,
+     "max": 127
+    },
+    "position": {
+     "type": "text"
+    },
+    "to": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_automation_point",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "parameter": "{parameter}",
+      "position": "{position}",
+      "to": "{to}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "clear_automation",
+   "title": "Alle Automationsdaten einer Spur löschen",
+   "effect": "destructive",
+   "capability": "automation.clear",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "clear_automation",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_track",
+   "title": "Spur löschen",
+   "effect": "destructive",
+   "capability": "track.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_window",
+   "title": "Instrumentenfenster eines Kanals in der Regleransicht öffnen",
+   "effect": "write",
+   "capability": "plugin.window.open",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_window",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "save_project",
+   "title": "Offenes Projekt sichern",
+   "effect": "write",
+   "capability": "project.save",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "save_project",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "save_project_as",
+   "title": "Offenes Projekt unter neuem Namen sichern",
+   "effect": "write",
+   "capability": "project.save_as",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "save_project_as",
+     "params": {
+      "project": "{project}",
+      "new_name": "{new_name}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "close_project",
+   "title": "Offenes Projekt schließen",
+   "effect": "write",
+   "capability": "project.close",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "close_project",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_project",
+   "title": "Logic-Projekt öffnen",
+   "effect": "write",
+   "capability": "project.open",
+   "params": {
+    "path": {
+     "type": "input_file",
+     "kind": "directory"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_project",
+     "params": {
+      "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "add_send",
+   "title": "Send auf einen Bus anlegen",
+   "effect": "write",
+   "capability": "mixer.send.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "bus": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "add_send",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "bus": "{bus}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_level",
+   "title": "Send-Pegel in dB setzen",
+   "effect": "write",
+   "capability": "mixer.send.level",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "level_db": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_level",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "level_db": "{level_db}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_mode",
+   "title": "Send-Abgriff setzen",
+   "effect": "write",
+   "capability": "mixer.send.mode",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "mode": {
+     "type": "choice",
+     "choices": [
+      "post_pan",
+      "post_fader",
+      "pre_fader"
+     ]
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_mode",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "mode": "{mode}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_send_bypass",
+   "title": "Send umgehen oder aktivieren",
+   "effect": "write",
+   "capability": "mixer.send.bypass",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    },
+    "bypassed": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_send_bypass",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}",
+      "bypassed": "{bypassed}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "remove_send",
+   "title": "Send entfernen",
+   "effect": "destructive",
+   "capability": "mixer.send.remove",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "bus": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "remove_send",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "bus": "{bus}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_output",
+   "title": "Ausgang eines Kanalzugs setzen",
+   "effect": "write",
+   "capability": "mixer.output.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "output": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_output",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "output": "{output}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_input",
+   "title": "Eingang eines Aux-Kanals setzen",
+   "effect": "write",
+   "capability": "mixer.input.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "source": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_input",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "source": "{source}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "insert_effect_at",
+   "title": "Effekt an einer Position einfügen",
+   "effect": "write",
+   "capability": "mixer.insert.add",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    },
+    "position": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "insert_effect_at",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "path": "{path}",
+      "position": "{position}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "replace_effect",
+   "title": "Effekt in einem Slot ersetzen",
+   "effect": "destructive",
+   "capability": "mixer.insert.replace",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "path": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "replace_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}",
+      "path": "{path}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "open_effect_window",
+   "title": "Effektfenster in der Regleransicht öffnen",
+   "effect": "write",
+   "capability": "plugin.window.open",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "open_effect_window",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "presets",
+   "title": "Presets des offenen Plug-ins auflisten",
+   "effect": "read",
+   "capability": "plugin.preset.list",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "presets",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "load_preset",
+   "title": "Preset im offenen Plug-in laden",
+   "effect": "write",
+   "capability": "plugin.preset.load",
+   "params": {
+    "window": {
+     "type": "text"
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "preset": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "load_preset",
+     "params": {
+      "window": "{window}",
+      "plugin": "{plugin}",
+      "preset": "{preset}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_effect",
+   "title": "Effekt samt Einstellung auf eine andere Position verschieben",
+   "effect": "destructive",
+   "capability": "mixer.insert.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "strip": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "slot": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    },
+    "plugin": {
+     "type": "text"
+    },
+    "to": {
+     "type": "integer",
+     "min": 1,
+     "max": 15
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_effect",
+     "params": {
+      "project": "{project}",
+      "strip": "{strip}",
+      "name": "{name}",
+      "slot": "{slot}",
+      "plugin": "{plugin}",
+      "to": "{to}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "regions",
+   "title": "Vorhandene Regionen auflisten",
+   "effect": "read",
+   "capability": "arrange.region.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "regions",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "split_region",
+   "title": "Region an einem Takt teilen",
+   "effect": "write",
+   "capability": "arrange.region.split",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "split_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "move_region",
+   "title": "Region an einen Takt verschieben",
+   "effect": "write",
+   "capability": "arrange.region.move",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "move_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_region",
+   "title": "Region löschen",
+   "effect": "destructive",
+   "capability": "arrange.region.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "region": {
+     "type": "text"
+    },
+    "start": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_region",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "region": "{region}",
+      "start": "{start}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "markers",
+   "title": "Marker auflisten",
+   "effect": "read",
+   "capability": "arrange.marker.list",
+   "params": {
+    "project": {
+     "type": "text"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "markers",
+     "params": {
+      "project": "{project}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "create_marker",
+   "title": "Marker an einem Takt anlegen",
+   "effect": "write",
+   "capability": "arrange.marker.create",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "create_marker",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "delete_marker",
+   "title": "Marker an einem Takt löschen",
+   "effect": "destructive",
+   "capability": "arrange.marker.delete",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "delete_marker",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_playhead",
+   "title": "Abspielposition setzen",
+   "effect": "write",
+   "capability": "transport.position.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "bar": {
+     "type": "integer",
+     "min": 1,
+     "max": 2000
+    },
+    "beat": {
+     "type": "integer",
+     "min": 1,
+     "max": 32
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_playhead",
+     "params": {
+      "project": "{project}",
+      "bar": "{bar}",
+      "beat": "{beat}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_cycle",
+   "title": "Cycle ein- oder ausschalten",
+   "effect": "write",
+   "capability": "transport.cycle.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "on": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_cycle",
+     "params": {
+      "project": "{project}",
+      "on": "{on}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "set_playback",
+   "title": "Wiedergabe starten oder stoppen",
+   "effect": "write",
+   "capability": "transport.playback.set",
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "playing": {
+     "type": "boolean"
+    }
+   },
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "set_playback",
+     "params": {
+      "project": "{project}",
+      "playing": "{playing}"
+     }
+    }
+   ]
+  },
+  {
+   "id": "dialogs",
+   "title": "Offene Dialoge von Logic lesen",
+   "effect": "read",
+   "capability": "dialog.list",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "dialogs",
+     "params": {}
+    }
+   ],
+   "params": {}
+  },
+  {
+   "id": "answer_dialog",
+   "title": "Eine benannte Taste eines Dialogs drücken",
+   "effect": "destructive",
+   "capability": "dialog.answer",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "answer_dialog",
+     "params": {
+      "title": "{title}",
+      "button": "{button}"
+     }
+    }
+   ],
+   "params": {
+    "title": {
+     "type": "text"
+    },
+    "button": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "export_midi",
+   "title": "Alle MIDI-Spuren als MIDI-Datei sichern",
+   "effect": "write",
+   "capability": "file.export.midi",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "export_midi",
+     "params": {
+      "project": "{project}",
+      "file_name": "{file_name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "file_name": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "export_track",
+   "title": "Eine Spur als Audiodatei exportieren",
+   "effect": "write",
+   "capability": "file.export.audio",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "export_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    }
+   }
+  },
+  {
+   "id": "bounce_project",
+   "title": "Mix bis zu einem Takt als WAV bouncen",
+   "effect": "write",
+   "capability": "file.bounce.mix",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "bounce_project",
+     "params": {
+      "project": "{project}",
+      "file_name": "{file_name}",
+      "end_bar": "{end_bar}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "file_name": {
+     "type": "text"
+    },
+    "end_bar": {
+     "type": "integer",
+     "min": 2,
+     "max": 2000
+    }
+   }
+  },
+  {
+   "id": "bounce_track",
+   "title": "Spur an gleicher Stelle bouncen, Original bleibt",
+   "effect": "write",
+   "capability": "track.bounce.in_place",
+   "routes": [
+    {
+     "id": "ax",
+     "kind": "adapter",
+     "adapter": "macos.logic.live",
+     "operation": "bounce_track",
+     "params": {
+      "project": "{project}",
+      "track": "{track}",
+      "name": "{name}",
+      "new_name": "{new_name}"
+     }
+    }
+   ],
+   "params": {
+    "project": {
+     "type": "text"
+    },
+    "track": {
+     "type": "integer",
+     "min": 1,
+     "max": 999
+    },
+    "name": {
+     "type": "text"
+    },
+    "new_name": {
+     "type": "text"
+    }
+   }
+  }
+ ]
+}
