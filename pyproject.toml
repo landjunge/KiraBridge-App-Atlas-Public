@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "kirabridge-app-atlas"
-version = "0.1.0"
+version = "0.2.0"
 description = "Checked, declarative app control cards for KiraBridge"
 license = "LicenseRef-Netzwerkpunkt-Personal-Use-1.0"
 license-files = ["LICENSE", "THIRD_PARTY_NOTICES.md"]

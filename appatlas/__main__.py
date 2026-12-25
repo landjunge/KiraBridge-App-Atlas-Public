@@ -7,7 +7,7 @@ import sys
 import tempfile
 from pathlib import Path
 
-from . import catalog, discover, frameworks, inventory, jxa, package, release, robot, runners, schema, status
+from . import catalog, discover, frameworks, inventory, jxa, package, pathway, release, robot, runners, schema, status, walk
 from .library import Library
 from .verify import verify
 
@@ -37,6 +37,11 @@ def parser():
     s.add_argument("card_id")
     s.add_argument("action")
     s.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
+    s = sub.add_parser("path", help="app and intent: find, resolve, run, confirm (five steps)")
+    s.add_argument("app")
+    s.add_argument("intent", help="action id or words, German or English")
+    s.add_argument("--param", action="append", default=[], metavar="NAME=VALUE")
+    s.add_argument("--dist", default="dist/macos", help="folder with packages")
     s = sub.add_parser("verify", help="native trial on generated test files")
     s.add_argument("card")
     s.add_argument("plan")
@@ -113,6 +118,38 @@ def run_action(library, host, args):
     return {"status": best["status"], **result}, result["accepted"]
 
 
+def walk_path(args, host):
+    """The five steps against the packages in a folder."""
+    items = walk.cards_in(args.dist)
+
+    def runner(card, route, values):
+        if route["kind"] == "apple_event":
+            spec = next(a for a in card["actions"] if route in a["routes"])["params"]
+            convert = {"integer": int, "boolean": lambda v: str(v).lower() == "true"}
+            values = {k: convert.get(spec.get(k, {}).get("type"), lambda v: v)(v)
+                      for k, v in values.items()}
+        with tempfile.TemporaryDirectory(prefix="atlas-path-") as folder:
+            return runners.run(card, route, values, Path(folder))
+
+    def call_for(app_id):
+        bundle = runners.bundle_of(app_id)
+        jxa.launch(bundle)
+        return lambda operation, params: jxa.call(bundle, operation, params)
+
+    found = pathway.find_app(items, args.app)[0]["card"]
+    if all(r["kind"] == "cli" for a in found["actions"] for r in a["routes"]):
+        version, build = (subprocess.run(["/usr/bin/sw_vers", flag], capture_output=True,
+                                         text=True).stdout.strip()
+                          for flag in ("-productVersion", "-buildVersion"))
+    else:
+        app = discover.macos_app(runners.bundle_of(found["app"]["id"]))[0]
+        version, build = app["version"], app["build"]
+    host.update(app_id=found["app"]["id"], version=version, build=build, adapter=jxa.fingerprint())
+    return pathway.run(items, host, args.app, args.intent,
+                       dict(p.split("=", 1) for p in args.param), runner, call_for,
+                       lambda app_id: jxa.dictionary(runners.bundle_of(app_id)))
+
+
 def execute(args):
     library = Library(args.library)
     host = discover.host()
@@ -134,6 +171,13 @@ def execute(args):
         return reports, all(r["verified"] and not r["cleanup_error"] for r in reports)
     if args.command == "run":
         return run_action(library, host, args)
+    if args.command == "path":
+        try:
+            done = walk_path(args, host)
+        except pathway.Stop as stop:
+            done = {"ok": False, "step": stop.step, "blocker": stop.blocker,
+                    "choices": stop.choices}
+        return done, done["ok"]
     if args.command == "verify":
         card, plans = schema.validate(load_json(args.card)), load_json(args.plan)
         host.update(version=args.version, build=args.build)

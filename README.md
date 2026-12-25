@@ -39,4 +39,10 @@ python3 -m appatlas select --app-id com.apple.textutil --version 15.7.4 --build 
 python3 -m unittest discover -s tests
 ```
 
+`path` geht den ganzen Weg von App und Absicht bis zum geprüften Ergebnis: App und Funktion finden, Ziel auflösen, geprüfte Route ausführen, Änderung getrennt zurücklesen. Ändern und Löschen verlangen ein genanntes Ziel. Die Wege über Apple Events sind bisher mit Stellvertretern getestet, nicht an den Apps.
+
+```sh
+python3 -m appatlas path com.apple.base64 encode-to-file --param source=/Pfad/a.txt --param target=/Pfad/a.b64
+```
+
 `publish` und `update` verwalten signierte Kataloge (`--help`). Format und Importvertrag: [docs/IMPORT-INTERFACE.md](docs/IMPORT-INTERFACE.md).
