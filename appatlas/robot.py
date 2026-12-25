@@ -3,7 +3,8 @@
 import json
 from pathlib import Path
 
-from . import execpath, discover, fingerprints, frameworks, handbook, inventory, jxa, package, schema, status
+from . import (discover, execpath, fingerprints, frameworks, handbook, inventory, jxa, package,
+               pathway, schema, status)
 from .apps import PROVIDERS
 from .verify import NAMES, receipt, series
 
@@ -273,6 +274,9 @@ def build(app_bundle, out, library, runs=1, fetch=True, provider=None, log=lambd
     coverage = inventory.coverage(listing, card, receipts)
     report = {"app": app, "verified": len(card["actions"]), "failed": failed, "skipped": skipped,
               "gaps": gaps, "cleanup_error": cleanup_error,
+              # Kira's path is binding: every missing step is named per function.
+              "path_gaps": {f"{step} {pathway.STEPS[step]}": actions for step, actions
+                            in sorted(pathway.audit(card, receipts).items())},
               "route_candidates": frameworks.evaluate(app_bundle),
               "inventory": {"total": coverage["total"], "verified": len(coverage["verified"]),
                             "open": coverage["open"]}}

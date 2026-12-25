@@ -1,5 +1,19 @@
 # Kartenstandard `kb-appcard/2`
 
+## Verbindlich: der Optimalweg
+
+Jede Karte muss diesen Weg ermöglichen (`appatlas path APP ABSICHT`, `appatlas/pathway.py`):
+
+1. App eindeutig finden und bei Bedarf starten.
+2. Funktion aus der Absicht direkt finden.
+3. Zielobjekt selbst auflösen (Standard, Name, ID); Mehrdeutigkeit melden.
+4. Schnellsten hier nachgewiesenen Steuerweg ausführen.
+5. Strukturiertes, unabhängig geprüftes Ergebnis mit Dauer oder den konkreten Blocker liefern.
+
+Ein fehlender Schritt ist ein Befund des Bots (`path_gaps` im Bericht) oder ein gezielter
+Kartenpatch. `tests/test_pathway.py` lässt keine Lücke zu, die nicht in `evidence/path-gaps.json`
+steht.
+
 Alles aus `kb-appcard/1` (`docs/IMPORT-INTERFACE.md`) gilt weiter. Neu in dieser Fassung:
 
 | Feld | Regel | Befund |

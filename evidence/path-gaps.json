@@ -1,0 +1,264 @@
+{
+ "macos.bzip2": {
+  "5": [
+   "compress-in-place",
+   "compress-keep",
+   "decompress-in-place",
+   "decompress-keep"
+  ]
+ },
+ "macos.com.apple.addressbook": {
+  "3": [
+   "get.email.label",
+   "get.email.value",
+   "get.email.id",
+   "get.phone.label",
+   "get.phone.value",
+   "get.phone.id",
+   "get.url.label",
+   "get.url.value",
+   "get.url.id",
+   "get.address.city",
+   "get.address.formatted-address",
+   "get.address.street",
+   "get.address.id",
+   "get.address.zip",
+   "get.address.country",
+   "get.address.label",
+   "get.address.country-code",
+   "get.address.state",
+   "get.custom-date.label",
+   "get.custom-date.value",
+   "get.custom-date.id",
+   "get.related-name.label",
+   "get.related-name.value",
+   "get.related-name.id",
+   "get.social-profile.id",
+   "get.social-profile.service-name",
+   "get.social-profile.user-name",
+   "get.social-profile.user-identifier",
+   "get.social-profile.url",
+   "set.email.label",
+   "set.email.value",
+   "set.phone.label",
+   "set.phone.value",
+   "set.url.label",
+   "set.url.value",
+   "set.address.label",
+   "set.address.street",
+   "set.address.city",
+   "set.address.zip",
+   "set.address.country",
+   "set.address.state",
+   "set.address.country-code",
+   "set.custom-date.label",
+   "set.custom-date.value",
+   "set.related-name.label",
+   "set.related-name.value",
+   "set.social-profile.service-name",
+   "set.social-profile.user-name",
+   "set.social-profile.user-identifier",
+   "set.social-profile.url",
+   "script.make.person",
+   "script.make.group",
+   "script.make.email",
+   "script.exists.email",
+   "script.delete.email",
+   "script.make.phone",
+   "script.exists.phone",
+   "script.delete.phone",
+   "script.make.url",
+   "script.exists.url",
+   "script.delete.url",
+   "script.make.address",
+   "script.exists.address",
+   "script.make.custom-date",
+   "script.exists.custom-date",
+   "script.make.related-name",
+   "script.exists.related-name",
+   "script.delete.related-name",
+   "script.make.social-profile",
+   "script.exists.social-profile",
+   "script.add.person",
+   "script.remove.person"
+  ],
+  "5": [
+   "script.add.person",
+   "script.remove.person"
+  ]
+ },
+ "macos.com.apple.finder": {
+  "5": [
+   "script.duplicate",
+   "script.move"
+  ]
+ },
+ "macos.com.apple.ical": {
+  "3": [
+   "get.event.allday-event",
+   "get.event.description",
+   "get.event.end-date",
+   "get.event.location",
+   "get.event.recurrence",
+   "get.event.stamp-date",
+   "get.event.start-date",
+   "get.event.summary",
+   "get.event.uid",
+   "get.event.url",
+   "script.delete.event",
+   "script.exists.event",
+   "set.event.allday-event",
+   "set.event.description",
+   "set.event.end-date",
+   "set.event.location",
+   "set.event.recurrence",
+   "set.event.start-date",
+   "set.event.summary",
+   "set.event.url"
+  ]
+ },
+ "macos.com.apple.mail": {
+  "3": [
+   "script.exists.outgoing_message",
+   "get.outgoing_message.subject",
+   "get.outgoing_message.visible",
+   "set.outgoing_message.subject",
+   "make.to_recipient"
+  ],
+  "5": [
+   "make.to_recipient"
+  ]
+ },
+ "macos.com.apple.music": {
+  "3": [
+   "script.make.user-playlist",
+   "script.make.folder-playlist",
+   "script.move.user-playlist"
+  ],
+  "5": [
+   "script.move.user-playlist",
+   "script.duplicate.user-playlist"
+  ]
+ },
+ "macos.com.apple.notes": {
+  "5": [
+   "script.delete.folder",
+   "script.move.note"
+  ]
+ },
+ "macos.com.apple.photos.photokit": {
+  "3": [
+   "album-assets",
+   "album-add",
+   "import",
+   "delete-album"
+  ],
+  "5": [
+   "album-create",
+   "album-add",
+   "import",
+   "set-favorite",
+   "edit",
+   "revert",
+   "delete-assets",
+   "delete-album"
+  ]
+ },
+ "macos.com.apple.reminders": {
+  "3": [
+   "script.make.list"
+  ],
+  "5": [
+   "script.move.reminder"
+  ]
+ },
+ "macos.com.apple.shortcuts": {
+  "5": [
+   "set.folder.name"
+  ]
+ },
+ "macos.com.apple.systemevents": {
+  "5": [
+   "script.move.disk-item",
+   "script.move.file",
+   "script.move.folder"
+  ]
+ },
+ "macos.com.apple.terminal": {
+  "3": [
+   "get.tab.busy",
+   "get.tab.custom-title",
+   "get.tab.processes",
+   "get.tab.tty",
+   "get.window.name"
+  ]
+ },
+ "macos.com.apple.tv": {
+  "3": [
+   "script.make.user-playlist",
+   "script.make.folder-playlist",
+   "script.move.user-playlist"
+  ],
+  "5": [
+   "script.move.user-playlist",
+   "script.duplicate.user-playlist"
+  ]
+ },
+ "macos.gzip": {
+  "5": [
+   "compress-in-place",
+   "compress-keep",
+   "compress-with-suffix",
+   "decompress-in-place",
+   "decompress-keep"
+  ]
+ },
+ "macos.plutil": {
+  "5": [
+   "convert-in-place"
+  ]
+ },
+ "macos.com.apple.logic10.live": {
+  "5": [
+   "set_parameter",
+   "set_strip",
+   "set_bypass",
+   "insert_effect",
+   "remove_effect",
+   "add_track",
+   "rename_track",
+   "create_automation",
+   "set_automation_value",
+   "move_automation_point",
+   "clear_automation",
+   "delete_track",
+   "open_window",
+   "save_project",
+   "save_project_as",
+   "close_project",
+   "open_project",
+   "add_send",
+   "set_send_level",
+   "set_send_mode",
+   "set_send_bypass",
+   "remove_send",
+   "set_output",
+   "set_input",
+   "insert_effect_at",
+   "replace_effect",
+   "open_effect_window",
+   "load_preset",
+   "move_effect",
+   "split_region",
+   "move_region",
+   "delete_region",
+   "create_marker",
+   "delete_marker",
+   "set_playhead",
+   "set_cycle",
+   "set_playback",
+   "answer_dialog",
+   "export_midi"
+  ]
+ }
+}
